@@ -1,0 +1,68 @@
+# ===== GDAF .gitignore (de xuat - Owner xem lai truoc khi commit) =====
+
+# --- Secrets: KHONG BAO GIO commit (GDAF-GOV-004: SECRET) ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+*.kdbx
+*credentials*
+*secret*
+*token*
+# Neu mot file hop le bi chan nham boi mau tren, cho phep bang dong: !ten_file.md
+
+# --- Browser profile / session ---
+Cookies
+Login Data
+Local Storage/
+Session Storage/
+
+# --- He dieu hanh / trinh soan thao ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# --- Python / runtime ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- Du lieu sinh ra khi chay ---
+*.sqlite
+*.sqlite3
+*.db
+*.log
+tmp/
+temp/
+
+# --- Vung chay cua GDAF (cau truc P0). Noi dung la du lieu sinh ra / khong tin cay;
+#     thu muc duoc giu lai bang file .gitkeep ---
+04_Workspace/Incoming/*
+04_Workspace/Prepared/*
+04_Workspace/Review/*
+04_Workspace/Rejected/*
+05_Sandbox/*
+07_Logs/*
+08_Release/*
+tools/*
+!**/.gitkeep
+# 06_Test_Evidence/ DUOC theo doi (bang chung kiem thu la mot phan audit trail).
+# Neu log trong do chua duong dan ca nhan hoac qua lon, hay them: 06_Test_Evidence/*  va  !**/.gitkeep
+
+# --- Goi giai nen cu cua P0 (khong dua len repo) ---
+GDAF_P0_Starter/
+GDAF_P0_TEMP/
+GDAF_P1*_TEMP/
+
+# --- Mo hinh local, goi nen, file lon ---
+*.gguf
+*.safetensors
+*.zip
+*.7z
