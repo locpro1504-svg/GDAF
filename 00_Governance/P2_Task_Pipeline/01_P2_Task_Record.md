@@ -12,7 +12,7 @@
 | Permission level | P2 (thiết kế, đề xuất); mã giao dạng file để Owner import (P4) |
 | Data class | PROJECT (không chứa SECRET) |
 | Risk | MEDIUM (công cụ ghi nhận phê duyệt và audit; lỗi logic làm giảm độ tin cậy của kiểm soát) |
-| Status | VERIFIED (G1–G6 APPROVED 2026-12-20; điều kiện chạy trên Windows PowerShell 5.1 đã đóng cùng ngày); G7, G8 PENDING |
+| Status | INTEGRATED — đóng bởi Human Project Owner (G8, 2026-12-20); commit `35828ed` trên `main` |
 | Date | 2026-12-20 |
 
 > Phiếu này được tạo tay (bootstrap) vì công cụ P2 chưa tồn tại lúc đề xuất. Từ Task sau, dùng `New-GDAFTask.ps1`; ID `GDAF-20261220-0001` được công cụ tự nhận diện là đã dùng.
@@ -44,8 +44,8 @@ Cung cấp lớp hạ tầng Task cho GDAF: bản ghi Task có schema, hàng đ�
 | G4 Review decision | APPROVED | Human Project Owner | 2026-12-20 | Mã, mẫu, README, kết quả test | Không có finding BLOCKER/MAJOR; 4 điểm Governance mở chuyển sang Task GOV riêng |
 | G5 Test approval | APPROVED | Human Project Owner | 2026-12-20 | Chạy toàn bộ P1.1–P1.5 và P2 trên bản sao repo gộp | Owner chấp nhận test do AI chạy trên PS 7.4.6 làm cơ sở ban đầu; sau đó Owner tự chạy trên PS 5.1 (xem tiêu chí 2) |
 | G6 Verification decision | APPROVED | Human Project Owner | 2026-12-20 | Tiêu chí 3–6 PASS; tiêu chí 1–2 chấp nhận có điều kiện | Điều kiện (Owner chạy test trên PS 5.1) đã đóng 2026-12-20: `Test-P2` PASS 112/0/1 skip; `Test-P1.5` PASS 57 kiểm tra, 0 lỗi, 0 cảnh báo |
-| G7 Integration approval | PENDING | | | | Owner tự áp patch và push; chưa thực hiện |
-| G8 Closure | PENDING | | | | Chỉ sau khi tích hợp |
+| G7 Integration approval | APPROVED | Human Project Owner | 2026-12-20 | Commit `35828ed` (`ff0b626..35828ed`) trên nhánh `main` của GitHub `locpro1504-svg/GDAF`; 13 file P2 | Owner tự áp patch 0001–0003 và tự `git push`; AI không push/merge. Rollback: `git revert 35828ed` |
+| G8 Closure | APPROVED | Human Project Owner | 2026-12-20 | Task GDAF-20261220-0001, Change GDAF-CHG-20261220-0001 | Đóng Task. State cuối: INTEGRATED. Việc còn lại chuyển sang Task GOV riêng và P3 |
 
 PENDING không phải approval. Mỗi approval chỉ áp dụng cho Task, scope và artifact nêu trong dòng đó.
 
@@ -67,6 +67,7 @@ PENDING không phải approval. Mỗi approval chỉ áp dụng cho Task, scope 
 | 0.1.0 | 2026-12-20 | Tạo phiếu Task P2; G0 DONE; chờ G1 |
 | 0.2.0 | 2026-12-20 | Owner duyệt G1–G6 trong hội thoại (AI chỉ ghi lại quyết định); ghi kết quả nghiệm thu; 4 điểm Governance chuyển Task GOV riêng; G7–G8 PENDING |
 | 0.3.0 | 2026-12-20 | Owner chạy test trên Windows PowerShell 5.1: tiêu chí 1–2 PASS, điều kiện G6 đã đóng; G7–G8 vẫn PENDING |
+| 0.4.0 | 2026-12-20 | Owner push commit 35828ed lên main; Owner duyệt G7 và G8 trong hội thoại (AI chỉ ghi lại); Task INTEGRATED và đóng |
 
 ## Ghi chú về quy trình
-Quyết định G1–G6 là của Human Project Owner, đưa ra bằng lựa chọn trong hội thoại sau khi AI báo cáo kết quả test; AI chỉ ghi lại vào phiếu, không tự phê duyệt (GDAF-GOV-002). AI không push và không merge vào main; việc áp patch và push do Owner thực hiện (G7).
+Quyết định G1–G6 là của Human Project Owner, đưa ra bằng lựa chọn trong hội thoại sau khi AI báo cáo kết quả test; AI chỉ ghi lại vào phiếu, không tự phê duyệt (GDAF-GOV-002). AI không push và không merge vào main; việc áp patch và push do Owner thực hiện (G7). Đã xác nhận phía GitHub: `main` = `35828ed` ngay trên `ff0b626`.
