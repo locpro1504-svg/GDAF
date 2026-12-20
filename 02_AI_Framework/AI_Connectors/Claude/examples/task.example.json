@@ -1,0 +1,11 @@
+{
+  "task_id": "GDAF-20261220-0002",
+  "title": "Inventory component (example)",
+  "objective": "Create a minimal Inventory class for the player.",
+  "scope_in": ["Inventory data structure", "add/remove item API"],
+  "scope_out": ["UI", "save/load", "networking"],
+  "acceptance_criteria": ["API has add_item and remove_item", "Removing a missing item does not crash"],
+  "allowed_paths": ["06_Game_Project/scripts/inventory/"],
+  "data_class": "PROJECT",
+  "permission_level": "P2"
+}

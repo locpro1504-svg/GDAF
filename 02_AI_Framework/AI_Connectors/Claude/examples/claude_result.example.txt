@@ -1,0 +1,22 @@
+GDAF-RESULT v1
+task_id: GDAF-20261220-0002
+provider: claude-free-manual
+summary: Minimal inventory; assumes items are identified by string ids.
+
+-----FILE: 06_Game_Project/scripts/inventory/inventory.gd-----
+class_name Inventory
+extends RefCounted
+
+var _items: Dictionary = {}
+
+func add_item(id: String, count: int = 1) -> void:
+	_items[id] = _items.get(id, 0) + count
+
+func remove_item(id: String, count: int = 1) -> bool:
+	if not _items.has(id) or _items[id] < count:
+		return false
+	_items[id] -= count
+	if _items[id] == 0:
+		_items.erase(id)
+	return true
+-----END FILE-----
