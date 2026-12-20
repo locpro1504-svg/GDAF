@@ -27,7 +27,9 @@ def result(files, task_id=TID, extra_header=""):
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.root = Path(self.tmp.name)
+        # resolve(): on Windows %TEMP% can be an 8.3 short path (C:\Users\ABCDEF~1\...)
+        # while the bridge resolves root to the long form; compare like with like (F5).
+        self.root = Path(self.tmp.name).resolve()
         (self.root / "00_Governance").mkdir()
         self.task_file = self.root / "task.json"
         self.task_file.write_text(json.dumps(TASK), encoding="utf-8")
