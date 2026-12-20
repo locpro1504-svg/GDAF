@@ -1,0 +1,14 @@
+{
+  "task_id": "GDAF-YYYYMMDD-XXXX",
+  "change_id": "GDAF-CHG-YYYYMMDD-XXXX",
+  "gates": {
+    "G3": {
+      "decision": "PENDING",
+      "approver": "",
+      "date": "",
+      "artifact_ref": "SHA-256 of manifest.json (Get-FileHash -Algorithm SHA256 manifest.json), lowercase",
+      "scope_paths": ["src/inventory"],
+      "allow_delete_rename": false
+    }
+  }
+}

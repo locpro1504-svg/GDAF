@@ -1,0 +1,7 @@
+{
+  "approvers": ["Human Project Owner"],
+  "binary_extensions_allowed": [],
+  "max_file_bytes": 2000000,
+  "max_files": 200,
+  "max_diff_lines": 5000
+}
