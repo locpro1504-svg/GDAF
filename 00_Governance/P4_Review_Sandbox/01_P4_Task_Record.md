@@ -1,58 +1,85 @@
-# P4 Task Record - Review & Sandbox (minimal)
+# P4 Task Record - Review & Sandbox
 
 | Field | Value |
 |---|---|
-| Task ID | GDAF-20261220-0001 (đề xuất; Owner xác nhận hoặc đổi) |
-| Change ID | GDAF-CHG-20261220-0001 (đề xuất) |
-| Title | P4 - Review & Sandbox tối thiểu |
+| Task ID | GDAF-20261220-0003 |
+| Change ID | GDAF-CHG-20261220-0003 |
+| Title | P4 - Review & Sandbox (ráp vào P2 và P3) |
 | Project | GDAF (framework) |
-| Task type / Change class | CODE |
+| Task type / Change class | CODE (Python stdlib + script PowerShell) và DOC |
 | Requester / Owner | Human Project Owner |
 | Agent / Provider | Technical Architect + Gameplay Programmer logic / Claude qua claude.ai (handoff thủ công) |
-| Permission level | P2 (đề xuất); gói giao dạng file để Owner import (P4) |
+| Permission level | P2 (đề xuất); gói giao dạng patch để Owner áp và commit |
 | Data class | PROJECT (không chứa SECRET) |
-| Risk | MEDIUM (là lớp chặn ghi nhầm vào main) |
-| Status | G1-G5 APPROVED; chờ kết quả chạy và G6 |
+| Risk | MEDIUM (lớp chặn ghi nhầm vào dự án, xử lý dữ liệu không tin cậy) |
+| Status | REVISION 2 - chờ Owner xác nhận và G1-G6 |
 | Date | 2026-12-20 |
 
 ## Objective
-Sandbox, kiểm tra path/manifest/hash/allowlist/deny list/secret, sinh diff theo baseline, quarantine, kiểm tra state transition và approval G3, bằng Python stdlib.
+Hoàn thiện P4 theo báo cáo Claude Bridge (mục 10): sandbox, kiểm tra đường dẫn/hash/allowlist/secret, diff theo baseline, quarantine,
+bằng chứng cho approval gate. Revision 2 ráp P4 vào hợp đồng dữ liệu thật của **P2** (`task.json`, state IMPORTED/VALIDATED) và
+**P3** (`Review\<Task>\<import_id>\`, `manifest.json` schema 1, `approval_G3.json`).
 
 ## Scope
-- In: `02_AI_Framework\Review_Sandbox\` (gdaf_p4, tests, templates, README, p4_config.json); `scripts\Test-P4-ReviewSandbox.ps1`.
-- Out: không áp patch vào nhánh làm việc/main; không Task store hay audit store của P2; không importer của P3; không tự duyệt; không Administrator.
+- In: `02_AI_Framework\Review_Sandbox\` (gdaf_p4, tests, README, p4_config.json); `scripts\Test-P4-ReviewSandbox.ps1`, `scripts\Smoke-P4.ps1`; tài liệu này.
+- Out: không sửa P2, P3, Governance P1; không đổi state Task (P2 làm); không ghi vào `03_Task_Manager`; không áp patch vào dự án; không gọi mạng; không tự duyệt gate; không Administrator.
+
+## Revision 2: vì sao đổi (so với revision 1)
+| Điểm | Revision 1 (commit 2eb1d1b) | Revision 2 |
+|---|---|---|
+| ID | GDAF-20261220-0001 (P2 đã dùng) | **GDAF-20261220-0003** (P3 giữ 0002) |
+| Định dạng gói | Tự định nghĩa (manifest, approval) | Dùng định dạng P3 (`manifest.json` schema 1, `approval_G3.json`, công thức `package_sha256`) |
+| Import | Có lệnh `import` riêng | Bỏ: P3 `promote` đã là G3 và cách ly |
+| State machine | Bản sao WF-002 bằng Python | Bỏ: P2 là nguồn sự thật; P4 chỉ in lệnh P2 cần chạy |
+| Task record | Không đọc | Đọc `task.json` (state phải IMPORTED, `scope_in`, `context.project_root` kể cả `<gdaf-root>`) |
+| BOM | JSON có BOM bị lỗi | Chấp nhận BOM UTF-8 (Windows PowerShell 5.1) |
 
 ## Acceptance criteria
-| # | Tiêu chí | Kết quả (Owner điền) | Bằng chứng |
+| # | Tiêu chí | Kết quả (Owner điền) | Bằng chứng kỹ thuật (AI chuẩn bị; KHÔNG phải approval) |
 |---|---|---|---|
-| 1 | `Test-P4-ReviewSandbox.ps1` PASS trên Windows PowerShell 5.1 | | |
-| 2 | Path traversal, đường dẫn tuyệt đối, ổ đĩa, ADS, tên thiết bị bị từ chối và không ghi file ngoài vùng cho phép | | |
-| 3 | Không có G3 hợp lệ (thiếu, PENDING, approver không phải người, hash lệch) thì không copy vào Review | | |
-| 4 | Gói lỗi không được copy vào Review; gói đã import mà lỗi được chuyển vào Rejected | | |
-| 5 | Không có baseline thì BLOCKED; có baseline thì sinh diff | | |
-| 6 | Quét secret không in giá trị trong report/log | | |
-| 7 | Baseline, Incoming không bị sửa sau khi chạy | | |
-| 8 | Chuyển state sai (ví dụ IMPORTED→INTEGRATED, AI tự VERIFIED) bị từ chối | | |
-| 9 | Chạy thử một gói thật nhỏ end-to-end và gửi kết quả | | |
+| 1 | `Test-P4-ReviewSandbox.ps1` PASS trên Windows PowerShell 5.1 | | Linux: 41 test OK (3 tích hợp P3 bị skip khi chưa có P3); với P3 trong cây: 44 OK |
+| 2 | P4 nhận đúng gói do `promote` của P3 sinh ra | | `test_p3_integration.py` chạy P3 thật: intake, promote, rồi P4 PASS |
+| 3 | P4 bắt việc sửa file sau G3 và chuyển sang Rejected | | `test_p4_catches_tampering_after_promote`, `test_hash_mismatch` |
+| 4 | Đọc P2 task.json: state IMPORTED, scope_in, project_root (`<gdaf-root>`) | | `test_task_state_not_imported`, `test_p2_gdaf_root_label_and_string_scope`; chưa chạy với task.json do P2 thật tạo trên Windows |
+| 5 | Từ chối traversal, đường dẫn tuyệt đối, ổ đĩa, ADS, tên thiết bị; chỉ ghi trong vùng cho phép | | `TestPaths`, `TestWriteGuard` |
+| 6 | Thiếu hoặc sai G3, sai hash, sai Task thì FAILED | | `test_g3_missing`, `test_g3_variants`, `test_package_hash_tampered` |
+| 7 | Thiếu baseline hoặc scope thì BLOCKED; có thì sinh diff | | `TestBlocked`, `test_pass_reports_and_diff` |
+| 8 | Secret không xuất hiện trong report/log/màn hình | | `test_secret_not_leaked`, smoke case 4 |
+| 9 | Baseline không bị sửa; vùng P2/P3 (03, Incoming, Prepared) được bảo vệ | | `test_guard`, `tree_hash` trong test happy path |
+| 10 | `Smoke-P4.ps1` PASS trên Windows | | Linux (PowerShell 7.4.6): 12 check OK; Windows 5.1 chưa chạy |
+| 11 | P4 in đúng lệnh P2 tiếp theo và không tự đổi state | | `next` trong kết quả; không có mã ghi `03_Task_Manager` |
 
-## Approval decisions
+## Approval decisions - revision 1 (lịch sử, KHÔNG áp dụng cho revision 2)
+Owner đã duyệt trong hội thoại, 2026-12-20, cho Task mang ID `…-0001` và gói `GDAF_P4_Review_Sandbox.zip`
+(SHA-256 `7334352c3aae023af978cddc52e470b126a5acaa69c49654c9d1bcbe6408588d`, commit 2eb1d1b): G1, G2, G3, G4, G5 = APPROVED.
+G6 chưa được ghi. Revision 2 thay đổi nội dung mã và ID, nên các phê duyệt đó **không** chuyển sang revision 2.
+
+## Approval decisions - revision 2
 | Gate | Decision | Approver | Date | Scope/artifact reference | Notes |
 |---|---|---|---|---|---|
-| G0 Intake | DONE | Orchestrator | 2026-12-20 | Yêu cầu hoàn thiện tối thiểu P4 trong hội thoại | |
-| G1 Task approval | APPROVED | Human Project Owner | 2026-12-20 | Task GDAF-20261220-0001, phạm vi như trên | Owner xác nhận "Duyệt G1" trong hội thoại |
-| G2 Execution authorization | APPROVED | Human Project Owner | 2026-12-20 | Provider: Claude (claude.ai, handoff thủ công); data class PROJECT; không SECRET | Owner xác nhận "Duyệt G2" trong hội thoại |
-| G3 Import approval | APPROVED | Human Project Owner | 2026-12-20 | GDAF_P4_Review_Sandbox.zip (15 file), SHA-256 7334352c3aae023af978cddc52e470b126a5acaa69c49654c9d1bcbe6408588d | Owner xác nhận "Duyệt G3" trong hội thoại. Phiếu này là bản cập nhật sau duyệt, không nằm trong zip đã duyệt |
-| G4 Review decision | APPROVED | Human Project Owner | 2026-12-20 | gdaf_p4 (pathsafe, policy, manifest, approval, states, pipeline), tests, README, Test-P4-ReviewSandbox.ps1 trong zip đã duyệt ở G3 | Owner xác nhận "duyệt G4" trong hội thoại. Không ghi finding |
-| G5 Test approval | APPROVED | Human Project Owner | 2026-12-20 | Chạy Test-P4-ReviewSandbox.ps1 trên Windows PowerShell 5.1 (Windows 11) và một lần chạy thử gói nhỏ thật (import rồi validate) | Owner xác nhận "duyệt G5" trong hội thoại. Không bao gồm tích hợp vào nhánh chính |
+| G0 Intake | DONE | Orchestrator | 2026-12-20 | Yêu cầu "hoàn thiện P4" trong hội thoại | |
+| G1 Task approval | PENDING | | | Phạm vi như trên; đánh số lại 0001 thành 0003; ráp vào P2/P3 | Cần Owner xác nhận số mới |
+| G2 Execution authorization | PENDING | | | Provider Claude (claude.ai), data class PROJECT; lệnh trong sandbox của Claude: git clone repo, chạy unittest và PowerShell 7 | |
+| G3 Import approval | PENDING | | | Patch revision 2 (hash ghi khi Owner nhận) | |
+| G4 Review decision | PENDING | | | | Claude là tác giả, không làm reviewer |
+| G5 Test approval | PENDING | | | Kế hoạch: Test-P4, Smoke-P4, rồi chạy tay một gói thật qua P3 promote | |
 | G6 Verification decision | PENDING | | | | |
-| G7 Integration approval | PENDING | | | | |
+| G7 Integration approval | PENDING | | | Merge `p4-review-sandbox` vào `main` do Owner thực hiện | |
 | G8 Closure | PENDING | | | | |
 
-Mỗi approval chỉ áp dụng cho Task, scope và artifact nêu trên. PENDING không phải approval.
+PENDING không phải approval.
+
+## Đánh số lại Task ID
+`GDAF-20261220-0001` thuộc Task P2 (đã INTEGRATED), `-0002` thuộc P3. Công cụ P2 cấp ID bằng cách quét các phiếu `*Task_Record*.md`;
+phiếu này mang `-0003` để ID là duy nhất. Cần Owner xác nhận (G1).
+
+## Hạn chế đã biết
+Xem README của `Review_Sandbox` (mục "Giới hạn đã biết"): P3 chưa ráp với P2 nên bước IMPORTED/VALIDATED là thao tác tay; chính sách file là bản sao của P3; baseline phải là snapshot đã duyệt; công cụ là kiểm soát quy trình, không phải rào chắn bảo mật.
 
 ## Version history
 | Version | Date | Change |
 |---|---|---|
-| 0.1.0 | 2026-12-20 | Tạo phiếu Task (chưa có approval nào) |
-| 0.2.0 | 2026-12-20 | Owner duyệt G1, G2, G3; G4-G8 vẫn PENDING |
-| 0.3.0 | 2026-12-20 | Owner duyệt G4, G5; G6-G8 vẫn PENDING |
+| 0.1.0 | 2026-12-20 | Tạo phiếu Task (revision 1) |
+| 0.2.0 | 2026-12-20 | Ghi G1-G3 APPROVED (revision 1) |
+| 0.3.0 | 2026-12-20 | Ghi G4, G5 APPROVED (revision 1) |
+| 0.4.0 | 2026-12-20 | Revision 2: ráp vào P2/P3, đánh số lại ID 0001 thành 0003, các gate revision 2 PENDING |
