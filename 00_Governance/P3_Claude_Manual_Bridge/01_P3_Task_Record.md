@@ -12,7 +12,7 @@
 | Permission level | P2 (đề xuất); gói giao dạng file để Owner import (P4) |
 | Data class | PROJECT (không chứa SECRET) |
 | Risk | MEDIUM (code xử lý dữ liệu không tin cậy và ghi file) |
-| Status | VERIFIED (G6, 2026-12-20) — Owner commit/push (G7), rồi đóng Task (G8) |
+| Status | INTEGRATED — đóng bởi Human Project Owner (G8, 2026-12-20); merge commit `6791c70` trên `main` |
 | Date | 2026-12-20 |
 
 ## Objective
@@ -49,8 +49,8 @@ Triển khai phần tối thiểu của P3 theo báo cáo Claude Bridge (mục 1
 | G4 Review decision | APPROVED | Human Project Owner | 2026-12-20 | Revision 3, hash gói b59e91ddfc5b; hồ sơ GDAF-REV-P3-001 | Lần 1 (rev 2, hash e23e207edc20): REVISION_REQUIRED — F1 sửa, F2/F3 hạn chế, F4 sửa. Lần 2 (rev 3): Owner tự review có Claude hỗ trợ kỹ thuật (Claude là tác giả, không làm reviewer); xác nhận 7/7 mục checklist đạt; chấp nhận tiêu chí 9 và 10 xử lý ở G5/G6 và F2, F3 là hạn chế đã biết. Review approval không phải test approval Revision 4 (F5): Owner APPROVED trong hội thoại (Claude là tác giả, không làm reviewer); F2, F3 là hạn chế đã biết; ghi thêm F6 |
 | G5 Test approval | APPROVED | Human Project Owner | 2026-12-20 | Kế hoạch test A, B, C, D trên revision 3 (hash b59e91ddfc5b) | Môi trường: Windows 11, Windows PowerShell 5.1, Python 3.11+ tại C:\GDAF; Owner tự chạy. A = Test-P3-ClaudeBridge.ps1 (mong đợi PASS, 29 test); B = Test-P1.5-GovernanceValidation.ps1 (mong đợi PASS, 0 failed, 0 warnings); C = chạy tay export→import→promote→verify-audit với examples\; D = nhập kết quả mang nhãn provider khác (local-ollama) qua importer không đổi. Tiêu chí 10: Owner chọn kiểm từng phần và ghi là đạt một phần (exporter/Prompt_Template vẫn ghi cứng nhãn claude-free-manual). Chạy trên bản làm việc, chưa commit |
 | G6 Verification decision | APPROVED | Human Project Owner | 2026-12-20 | Bằng chứng G5 A–D trên Windows 11 (mục "Bằng chứng kỹ thuật G5"), revision 4 (`tests/test_bridge.py` SHA256 `00efd1b1c56e…`) | Owner xác nhận trong hội thoại: chấp nhận tiêu chí 10 đạt một phần (exporter và `Prompt_Template.md` ghi cứng nhãn `claude-free-manual`) và test symlink bị bỏ qua trên Windows (F6). Verification approval không phải integration approval (G7) |
-| G7 Integration approval | PENDING | | | | Commit/push do Owner thực hiện |
-| G8 Closure | PENDING | | | | |
+| G7 Integration approval | APPROVED | Human Project Owner | 2026-12-20 | Merge commit `6791c70` (`origin/p3-claude-bridge` 81ecde5 vào `main` 2cf7407); 18 file P3 | Owner xác nhận: merge sạch, không xung đột; test sau merge PASS (29 test OK, 1 skip symlink) trên Windows PowerShell 5.1. Owner tự merge, AI không push/merge. Rollback: `git revert -m 1 6791c70` |
+| G8 Closure | APPROVED | Human Project Owner | 2026-12-20 | Task GDAF-20261220-0002, Change GDAF-CHG-20261220-0002 | Đóng Task. State cuối: INTEGRATED. Việc nối P3 với P2 (3 điểm nối) chuyển sang Task riêng |
 
 PENDING không phải approval.
 
