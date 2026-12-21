@@ -1,0 +1,91 @@
+{
+    "schema_version":  "1.0",
+    "id":  "GDAF-20261221-0001",
+    "change_id":  "GDAF-CHG-20261221-0001",
+    "change_class":  "CODE",
+    "title":  "P5 - Verification",
+    "objective":  "Module gdaf_p5: kiem tra Python, GDScript, Godot headless; bao cao theo contract",
+    "project_id":  "GDAF",
+    "task_type":  "CODE",
+    "requester":  "DINH LOC",
+    "owner":  "Human Project Owner",
+    "scope_in":  [
+                     "02_AI_Framework/Verification/",
+                     "scripts/Test-P5-*.ps1",
+                     "00_Governance/P5_Verification/"
+                 ],
+    "scope_out":  [
+
+                  ],
+    "dependencies":  [
+
+                     ],
+    "context_refs":  [
+
+                     ],
+    "agent":  "Gameplay Programmer",
+    "provider":  "Claude_Manual",
+    "permission_level":  "P2",
+    "data_class":  "PROJECT",
+    "risk":  "MEDIUM",
+    "acceptance_criteria":  [
+                                {
+                                    "id":  1,
+                                    "text":  "Lenh verify chay dung hop dong",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                },
+                                {
+                                    "id":  2,
+                                    "text":  "Bao cao dung report_schema",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                },
+                                {
+                                    "id":  3,
+                                    "text":  "Test PASS tren Windows PS 5.1",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                }
+                            ],
+    "state":  "PROPOSED",
+    "state_entered_seq":  1,
+    "blocked_from":  null,
+    "pause":  {
+                  "active":  false,
+                  "since":  null,
+                  "reason":  null,
+                  "resume_condition":  null,
+                  "state_at_pause":  null,
+                  "governance_hash":  null
+              },
+    "approvals":  [
+
+                  ],
+    "context":  {
+                    "current_manifest":  null,
+                    "context_hash":  null,
+                    "built_at_seq":  0,
+                    "project_root":  null
+                },
+    "artifacts":  [
+
+                  ],
+    "validation_results":  [
+
+                           ],
+    "test_evidence":  [
+
+                      ],
+    "decisions":  [
+
+                  ],
+    "closed":  false,
+    "closed_at":  null,
+    "created_at":  "2026-12-21 08:54:56 +07:00",
+    "updated_at":  "2026-12-21 08:54:56 +07:00",
+    "audit_head":  {
+                       "seq":  1,
+                       "hash":  "8374fe2ef846748c865cd910ec80ecb5c3005510300f15bd81e32cf93ce82c17"
+                   }
+}

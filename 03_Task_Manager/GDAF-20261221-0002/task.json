@@ -1,0 +1,91 @@
+{
+    "schema_version":  "1.0",
+    "id":  "GDAF-20261221-0002",
+    "change_id":  "GDAF-CHG-20261221-0002",
+    "change_class":  "CODE",
+    "title":  "P6 - Pilot Inventory",
+    "objective":  "Chay thu quy trinh P2-P5 voi task Inventory System",
+    "project_id":  "GDAF",
+    "task_type":  "CODE",
+    "requester":  "DINH LOC",
+    "owner":  "Human Project Owner",
+    "scope_in":  [
+                     "00_Governance/P6_Pilot/",
+                     "docs/P6_Pilot/",
+                     "scripts/Test-P6-*.ps1"
+                 ],
+    "scope_out":  [
+
+                  ],
+    "dependencies":  [
+
+                     ],
+    "context_refs":  [
+
+                     ],
+    "agent":  "Gameplay Programmer",
+    "provider":  "Claude_Manual",
+    "permission_level":  "P2",
+    "data_class":  "PROJECT",
+    "risk":  "LOW",
+    "acceptance_criteria":  [
+                                {
+                                    "id":  1,
+                                    "text":  "Chay het P2-P4 bang lenh that",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                },
+                                {
+                                    "id":  2,
+                                    "text":  "P5 chay sau khi P5 merge",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                },
+                                {
+                                    "id":  3,
+                                    "text":  "Co bang chung trong 06_Test_Evidence",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                }
+                            ],
+    "state":  "PROPOSED",
+    "state_entered_seq":  1,
+    "blocked_from":  null,
+    "pause":  {
+                  "active":  false,
+                  "since":  null,
+                  "reason":  null,
+                  "resume_condition":  null,
+                  "state_at_pause":  null,
+                  "governance_hash":  null
+              },
+    "approvals":  [
+
+                  ],
+    "context":  {
+                    "current_manifest":  null,
+                    "context_hash":  null,
+                    "built_at_seq":  0,
+                    "project_root":  null
+                },
+    "artifacts":  [
+
+                  ],
+    "validation_results":  [
+
+                           ],
+    "test_evidence":  [
+
+                      ],
+    "decisions":  [
+
+                  ],
+    "closed":  false,
+    "closed_at":  null,
+    "created_at":  "2026-12-21 08:54:59 +07:00",
+    "updated_at":  "2026-12-21 08:54:59 +07:00",
+    "audit_head":  {
+                       "seq":  1,
+                       "hash":  "777f9dba44b6ef06caf6d224e8b9455dd7b9d9f6a38b023f6463c456325d4869"
+                   }
+}
