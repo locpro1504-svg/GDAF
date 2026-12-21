@@ -2,7 +2,22 @@
 
 Nguyên tắc: **bạn** là người thao tác với claude.ai. GDAF không đăng nhập, không gửi, không đọc trang Claude (GDAF-GOV-002 §6). Mỗi bước có Task ID.
 
-## Quy trình 7 bước
+## Quy trình khi Task có hồ sơ P2 (khuyên dùng)
+Công cụ P2 do bạn chạy (cần gõ xác nhận), P3 chỉ đọc hồ sơ P2. Mỗi bước dưới đây chỉ chạy khi bước trước đã xong.
+1. P2: `New-GDAFTask.ps1` → G1 (`Set-GDAFTaskGate`) → `Set-GDAFTaskState -To APPROVED` → `New-GDAFManifest.ps1` (liệt kê file ngữ cảnh) → `-To PREPARED` → G2 → `-To HANDED_OFF`.
+2. P3 xuất prompt (state phải là `HANDED_OFF`):
+   ```powershell
+   cd C:\GDAF\02_AI_Framework\AI_Connectors\Claude
+   python -m gdaf_bridge export --task-id <TaskID>
+   ```
+3. Bạn tự mở claude.ai, dán `prompt.md`, lưu câu trả lời ở dạng UTF-8 rồi: `python -m gdaf_bridge import --task-id <TaskID> --file result.txt`.
+4. Đọc kỹ file trong `Incoming`, rồi `python -m gdaf_bridge promote --task-id <TaskID> --import-id <import_id> --approver "Tên bạn" --confirm <12 ký tự hash>`.
+5. P3 in ra hai lệnh P2 để bạn chạy: `Set-GDAFTaskGate -Gate G3 ...` và `Set-GDAFTaskState -To IMPORTED`; sau đó P4 validate.
+6. Nhật ký: `python -m gdaf_bridge verify-audit --task-id <TaskID>`.
+
+Nếu P3 báo state không phải `HANDED_OFF`, hoặc file ngữ cảnh đã đổi so với manifest, hãy làm lại bước tương ứng bên P2 (build manifest mới thì phải ghi lại G2). Các bước 1–7 dưới đây là chế độ độc lập cho Task **không** có hồ sơ P2.
+
+## Quy trình 7 bước (chế độ độc lập, không có hồ sơ P2)
 1. **Tạo Task**: tạo file `task.json` (xem `examples/task.example.json`). `data_class` phải là PUBLIC hoặc PROJECT; `permission_level` tối đa P3; `allowed_paths` là thư mục/file Claude được phép trả về.
 2. **Duyệt G1** (Owner ghi nhận trong phiếu Task).
 3. **Xuất prompt**:
@@ -31,4 +46,4 @@ Từ chối thủ công: `python -m gdaf_bridge reject --task-id ... --import-id
 Giữ nguyên `prompt.md`; quay lại gửi sau (pause/resume theo GDAF-WF-003). Không dùng nhiều tài khoản, không né giới hạn.
 
 ## Kiểm tra nhật ký
-`python -m gdaf_bridge verify-audit` — kiểm tra chuỗi hash của `07_Logs\audit.jsonl` (phát hiện sửa/xóa dòng).
+`python -m gdaf_bridge verify-audit` — kiểm tra chuỗi hash của `07_Logs\audit.jsonl` (chế độ độc lập); thêm `--task-id <ID>` để kiểm tra `bridge_audit.jsonl` của Task P2 (phát hiện sửa/xóa dòng).

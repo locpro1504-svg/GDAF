@@ -27,7 +27,8 @@ if (-not (Test-Path -LiteralPath (Join-Path $claude "tests\test_bridge.py"))) {
 }
 
 $required = @("Manual_Handoff.md", "Result_Import_Spec.md", "Prompt_Template.md", "README.md",
-              "gdaf_bridge\exporter.py", "gdaf_bridge\importer.py", "gdaf_bridge\safety.py", "gdaf_bridge\audit.py")
+              "Result_Format.md",
+              "gdaf_bridge\exporter.py", "gdaf_bridge\importer.py", "gdaf_bridge\safety.py", "gdaf_bridge\audit.py", "gdaf_bridge\p2link.py")
 $missing = 0
 foreach ($r in $required) {
     if (Test-Path -LiteralPath (Join-Path $claude $r)) { Write-Host "[PASS] File: $r" }
