@@ -374,8 +374,8 @@ class TestCliP2(Base):
         rf.write_text(result([("src/inventory.gd", SRC + "# new\n")]), encoding="utf-8")
         code, out = self.run_cli("import", "--task-id", TID, "--file", str(rf))
         self.assertEqual(code, 0, out)
-        imp = [l for l in out.splitlines() if l.startswith("[VALIDATED]")][0].split("import_id=")[1]
-        conf = [l for l in out.splitlines() if "confirm (first 12" in l][0].split(": ")[-1].strip()
+        imp = [ln for ln in out.splitlines() if ln.startswith("[VALIDATED]")][0].split("import_id=")[1]
+        conf = [ln for ln in out.splitlines() if "confirm (first 12" in ln][0].split(": ")[-1].strip()
         code, out = self.run_cli("promote", "--task-id", TID, "--import-id", imp, "--approver", "Test Owner", "--confirm", conf)
         self.assertEqual(code, 0, out)
         self.assertIn("Set-GDAFTaskGate.ps1 -TaskId " + TID + " -Gate G3", out)

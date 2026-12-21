@@ -266,7 +266,7 @@ def _early(code, msg, level="FAIL"):
 
 
 def validate_package(root, task_id, import_id, baseline=None, scope=None, cfg=None):
-    if not TASK_ID_RE.match(task_id or "") or not IMPORT_ID_RE.match(import_id or ""):
+    if not TASK_ID_RE.fullmatch(task_id or "") or not IMPORT_ID_RE.fullmatch(import_id or ""):
         return _early("ID_INVALID", "task id / import id have invalid format")
     cfg = cfg or load_config()
     rootp = Path(root).resolve()
@@ -311,7 +311,7 @@ def validate_package(root, task_id, import_id, baseline=None, scope=None, cfg=No
 
 def init_sandbox(root, task_id, cfg=None):
     """Create 05_Sandbox/<task>/work (P2 already creates 05_Sandbox/<task> at PREPARED)."""
-    if not TASK_ID_RE.match(task_id or ""):
+    if not TASK_ID_RE.fullmatch(task_id or ""):
         raise PathViolation("task id has invalid format")
     ctx = Ctx(root, cfg)
     work = ctx.root / "05_Sandbox" / task_id / "work"
@@ -322,6 +322,6 @@ def init_sandbox(root, task_id, cfg=None):
 
 def sandbox_resolve(root, task_id, rel):
     """Resolve a path that must stay inside the task's sandbox work folder."""
-    if not TASK_ID_RE.match(task_id or ""):
+    if not TASK_ID_RE.fullmatch(task_id or ""):
         raise PathViolation("task id has invalid format")
     return safe_join(Path(root).resolve() / "05_Sandbox" / task_id / "work", rel)

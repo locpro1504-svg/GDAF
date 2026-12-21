@@ -11,6 +11,11 @@ CTX_END = "-----END CONTEXT FILE-----"
 TASK_ID_RE = re.compile(r"^GDAF-\d{8}-\d{4}$")
 IMPORT_ID_RE = re.compile(r"^imp-\d{8}T\d{6}Z-[0-9a-f]{8}(-\d+)?$")
 
+# G3 approvers must be people. Same list as P4 (policy.py) and P2 (Assert-GdafHumanName in GDAF.Core.ps1).
+FORBIDDEN_APPROVER_RE = re.compile(
+    r"\b(ai|claude|chatgpt|gpt|llm|gemini|copilot|ollama|qwen|orchestrator|agent|bot|assistant|gdaf-tool|system)\b",
+    re.IGNORECASE)
+
 # Result limits (per import)
 MAX_RESULT_BYTES = 4 * 1024 * 1024
 MAX_FILES = 50

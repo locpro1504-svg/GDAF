@@ -74,7 +74,7 @@ def read_manifest(pkg: Path, task_id: str, import_id: str, F: list, cfg: dict):
     if m.get("status") != "VALIDATED":
         F.append(Finding("FAIL", "MANIFEST_STATUS", "manifest status is not VALIDATED"))
     for k in ("package_sha256", "raw_sha256"):
-        if not SHA_RE.match(str(m.get(k))):
+        if not SHA_RE.fullmatch(str(m.get(k))):
             F.append(Finding("FAIL", "MANIFEST_FIELD", f"{k} must be 64 lowercase hex"))
     files = m.get("files")
     entries, seen = [], set()
@@ -99,7 +99,7 @@ def read_manifest(pkg: Path, task_id: str, import_id: str, F: list, cfg: dict):
             F.append(Finding("FAIL", "PATH_UNSAFE", f"{label}: path is not canonical", clip(raw)))
             continue
         size, sha = e.get("size"), e.get("sha256")
-        if not SHA_RE.match(str(sha)) or not isinstance(size, int) or isinstance(size, bool) or size < 0:
+        if not SHA_RE.fullmatch(str(sha)) or not isinstance(size, int) or isinstance(size, bool) or size < 0:
             F.append(Finding("FAIL", "MANIFEST_ENTRY", f"{label}: size/sha256 invalid", norm))
             continue
         if norm.lower() in seen:
@@ -107,13 +107,13 @@ def read_manifest(pkg: Path, task_id: str, import_id: str, F: list, cfg: dict):
             continue
         seen.add(norm.lower())
         entries.append({"path": norm, "size": size, "sha256": sha})
-    if len(entries) == len(files) and SHA_RE.match(str(m.get("package_sha256"))):
+    if len(entries) == len(files) and SHA_RE.fullmatch(str(m.get("package_sha256"))):
         if package_sha256(task_id, entries) != m["package_sha256"]:
             F.append(Finding("FAIL", "PACKAGE_HASH_MISMATCH", "package_sha256 does not match the file list"))
     rp = pkg / "raw_result.txt"
     if not rp.is_file() or is_link_or_reparse(rp):
         F.append(Finding("FAIL", "RAW_MISSING", "raw_result.txt missing (original must be kept for traceability)"))
-    elif SHA_RE.match(str(m.get("raw_sha256"))) and sha256_file(rp) != m["raw_sha256"]:
+    elif SHA_RE.fullmatch(str(m.get("raw_sha256"))) and sha256_file(rp) != m["raw_sha256"]:
         F.append(Finding("FAIL", "RAW_HASH_MISMATCH", "raw_result.txt differs from raw_sha256"))
     return m, entries
 

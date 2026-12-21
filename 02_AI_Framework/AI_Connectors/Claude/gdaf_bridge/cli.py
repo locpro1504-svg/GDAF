@@ -3,7 +3,6 @@
 Two modes. P2 mode (--task-id): Task data, scope, context and state come from 03_Task_Manager (read-only).
 Standalone mode (--task FILE): hand-written task file, only for Tasks that have no P2 record."""
 import argparse
-import json
 import os
 import sys
 from pathlib import Path
@@ -41,11 +40,15 @@ def main(argv=None) -> int:
     ig.add_argument("--task", help="standalone mode: task file (only for Tasks without a P2 record)")
     i.add_argument("--file", required=True, help="file with the pasted result, or - for stdin")
     p = sub.add_parser("promote", help="G3: move a validated import to Review (human decision)")
-    p.add_argument("--task-id", required=True); p.add_argument("--import-id", required=True)
-    p.add_argument("--approver", required=True); p.add_argument("--confirm", required=True)
+    p.add_argument("--task-id", required=True)
+    p.add_argument("--import-id", required=True)
+    p.add_argument("--approver", required=True)
+    p.add_argument("--confirm", required=True)
     r = sub.add_parser("reject", help="human rejects a validated import")
-    r.add_argument("--task-id", required=True); r.add_argument("--import-id", required=True)
-    r.add_argument("--approver", required=True); r.add_argument("--reason", required=True)
+    r.add_argument("--task-id", required=True)
+    r.add_argument("--import-id", required=True)
+    r.add_argument("--approver", required=True)
+    r.add_argument("--reason", required=True)
     v = sub.add_parser("verify-audit", help="check the audit hash chain")
     v.add_argument("--task-id", help="verify 03_Task_Manager/<ID>/bridge_audit.jsonl instead of 07_Logs/audit.jsonl")
     a = ap.parse_args(argv)

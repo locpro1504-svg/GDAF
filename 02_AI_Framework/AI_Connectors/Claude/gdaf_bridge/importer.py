@@ -42,12 +42,12 @@ def _sha(b: bytes) -> str:
 def parse_result(text: str) -> ParsedResult:
     errors: list[str] = []
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
-    nb = [i for i, l in enumerate(lines) if l.strip()]
+    nb = [i for i, ln in enumerate(lines) if ln.strip()]
     if not nb:
         raise ResultFormatError(["empty result"])
     if len(nb) > 1 and lines[nb[0]].strip().startswith("```") and lines[nb[-1]].strip() == "```":
         lines = lines[nb[0] + 1:nb[-1]]          # tolerate a chat code fence around the whole answer
-        nb = [i for i, l in enumerate(lines) if l.strip()]
+        nb = [i for i, ln in enumerate(lines) if ln.strip()]
         if not nb:
             raise ResultFormatError(["empty result"])
     i = nb[0]
@@ -57,9 +57,9 @@ def parse_result(text: str) -> ParsedResult:
     res = ParsedResult()
     n = len(lines)
     while i < n and not config.FILE_START_RE.match(lines[i]):
-        l = lines[i]
-        if l.strip():
-            m = re.match(r"^(task_id|provider|summary):[ \t]?(.*)$", l)
+        ln = lines[i]
+        if ln.strip():
+            m = re.match(r"^(task_id|provider|summary):[ \t]?(.*)$", ln)
             if m:
                 setattr(res, m.group(1), m.group(2).strip())
             else:
@@ -128,7 +128,7 @@ def validate(parsed: ParsedResult, task: dict) -> tuple[list[str], list[str]]:
             warns.append(f"{tag}: empty file")
     if total > config.MAX_TOTAL_BYTES:
         errs.append(f"total size larger than {config.MAX_TOTAL_BYTES} bytes")
-    for kind, ln in safety.scan_secrets(parsed.summary):
+    for kind, _line in safety.scan_secrets(parsed.summary):
         errs.append(f"summary: possible secret ({kind})")
     return errs, warns
 
@@ -262,11 +262,17 @@ def _load_incoming(root: Path, task_id: str, import_id: str):
     return d, m
 
 
+def _check_approver(approver: str) -> None:
+    if not isinstance(approver, str) or not approver.strip():
+        raise ValueError("approver name is required")
+    if config.FORBIDDEN_APPROVER_RE.search(approver):
+        raise ValueError("approver must be a human name; AI/agent identities cannot approve (no self-approval)")
+
+
 def promote(root: Path, task_id: str, import_id: str, approver: str, confirm: str) -> Path:
     """G3 import approval. 'confirm' = first 12 hex chars of package_sha256, binding the approval to this artifact."""
     root = Path(root).resolve()
-    if not approver.strip():
-        raise ValueError("approver name is required")
+    _check_approver(approver)
     d, m = _load_incoming(root, task_id, import_id)
     _require_p2_state(root, task_id)
     if len(confirm) < 12 or not m["package_sha256"].startswith(confirm.lower()):
@@ -290,7 +296,8 @@ def promote(root: Path, task_id: str, import_id: str, approver: str, confirm: st
 
 def reject(root: Path, task_id: str, import_id: str, approver: str, reason: str) -> Path:
     root = Path(root).resolve()
-    if not approver.strip() or not reason.strip():
+    _check_approver(approver)
+    if not isinstance(reason, str) or not reason.strip():
         raise ValueError("approver and reason are required")
     d, _ = _load_incoming(root, task_id, import_id)
     _require_p2_state(root, task_id)

@@ -30,7 +30,7 @@ def load_task(path: Path) -> dict:
         raise ExportError([f"cannot read task file: {e}"])
     p = []
     tid = t.get("task_id", "")
-    if not config.TASK_ID_RE.match(str(tid)):
+    if not config.TASK_ID_RE.fullmatch(str(tid)):
         p.append("task_id must look like GDAF-YYYYMMDD-XXXX")
     for k in ("title", "objective"):
         if not str(t.get(k, "")).strip():
@@ -76,14 +76,17 @@ def collect_context(root: Path, files: list[str], base: Path | None = None,
         p = Path(f)
         raw = p if p.is_absolute() else base / p
         if raw.is_symlink():
-            problems.append(f"{f}: symlink not allowed"); continue
+            problems.append(f"{f}: symlink not allowed")
+            continue
         rp = raw.resolve()
         try:
             rel = rp.relative_to(base).as_posix()
         except ValueError:
-            problems.append(f"{f}: outside the project root" if base != root else f"{f}: outside GDAF root"); continue
+            problems.append(f"{f}: outside the project root" if base != root else f"{f}: outside GDAF root")
+            continue
         if not rp.is_file():
-            problems.append(f"{rel}: not a regular file"); continue
+            problems.append(f"{rel}: not a regular file")
+            continue
         if rel in seen:
             continue
         seen.add(rel)
@@ -91,27 +94,34 @@ def collect_context(root: Path, files: list[str], base: Path | None = None,
         if base == root and rel.startswith((".git/", "04_Workspace/", "05_Sandbox/", "07_Logs/", ".venv/")):
             errs.append("area is excluded from context")
         if errs:
-            problems.append(f"{rel}: {errs[0]}"); continue
+            problems.append(f"{rel}: {errs[0]}")
+            continue
         data = rp.read_bytes()
         if len(data) > config.MAX_CONTEXT_FILE_BYTES:
-            problems.append(f"{rel}: larger than {config.MAX_CONTEXT_FILE_BYTES} bytes"); continue
+            problems.append(f"{rel}: larger than {config.MAX_CONTEXT_FILE_BYTES} bytes")
+            continue
         try:
             text = data.decode("utf-8")
         except UnicodeDecodeError:
-            problems.append(f"{rel}: not UTF-8 text"); continue
+            problems.append(f"{rel}: not UTF-8 text")
+            continue
         if "\x00" in text:
-            problems.append(f"{rel}: binary content"); continue
+            problems.append(f"{rel}: binary content")
+            continue
         if config.CTX_END in text:
-            problems.append(f"{rel}: contains the context end marker"); continue
+            problems.append(f"{rel}: contains the context end marker")
+            continue
         for kind, line in safety.scan_secrets(text):
             problems.append(f"{rel}: possible secret ({kind}) at line {line}")
         if expected is not None:
             want = expected.get(rel)
             if want is None:
-                problems.append(f"{rel}: not listed in the P2 manifest"); continue
+                problems.append(f"{rel}: not listed in the P2 manifest")
+                continue
             if (_sha256(data), len(data)) != (want[0], want[1]):
                 problems.append(f"{rel}: changed since the P2 manifest was built (rebuild it with New-GDAFManifest.ps1; "
-                                "G2 must be recorded again)"); continue
+                                "G2 must be recorded again)")
+                continue
         total += len(data)
         out.append({"path": rel, "text": text, "size": len(data), "sha256": _sha256(data)})
     if total > config.MAX_CONTEXT_TOTAL_BYTES:

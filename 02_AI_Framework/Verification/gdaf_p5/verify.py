@@ -211,7 +211,7 @@ def _write_evidence(guard, root, task_id, import_id, results, sha, findings, ove
 
 def verify(root, task_id, import_id, confirm=None, tools=None, timeout=300, baseline=None):
     """confirm(task_id, package_sha256) -> bool is asked before any project code is executed."""
-    if not TASK_ID_RE.match(task_id or "") or not IMPORT_ID_RE.match(import_id or ""):
+    if not TASK_ID_RE.fullmatch(task_id or "") or not IMPORT_ID_RE.fullmatch(import_id or ""):
         return {"overall": "BLOCKED", "findings": [_finding("BLOCKED", "ID_INVALID", "invalid task/import id")],
                 "layers": []}
     root = Path(root).resolve()

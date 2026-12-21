@@ -13,7 +13,7 @@ DEFAULT_CONFIG = {
     "deny_suffix": [".pem", ".key", ".pfx", ".p12", ".kdbx", ".exe", ".dll", ".bat", ".cmd", ".ps1", ".sh",
                     ".msi", ".com", ".scr", ".vbs", ".js", ".sqlite", ".sqlite3", ".db"],
     "deny_name_parts": ["secret", "credential", "token", "password", "id_rsa", "id_ed25519"],
-    "forbidden_approver_pattern": r"\b(claude|chatgpt|gpt|llm|ai|bot|agent|orchestrator|assistant)\b",
+    "forbidden_approver_pattern": r"\b(ai|claude|chatgpt|gpt|llm|gemini|copilot|ollama|qwen|orchestrator|agent|bot|assistant|gdaf-tool|system)\b",
     "protected_roots": ["00_Governance", "01_Project_Knowledge", "02_AI_Framework", "03_Task_Manager",
                         "04_Workspace/Incoming", "04_Workspace/Prepared", "06_Test_Evidence", "08_Release",
                         "scripts", "docs"],
