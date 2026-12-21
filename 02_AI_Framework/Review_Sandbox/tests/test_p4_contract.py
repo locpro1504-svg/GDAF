@@ -1,5 +1,4 @@
 """Extra P4 tests: manifest reader, G3 approval check and P2 task loader (gdaf_p4.contract)."""
-import json
 import sys
 import unittest
 from pathlib import Path
@@ -246,13 +245,13 @@ class Helpers(unittest.TestCase):
         self.assertEqual(contract.package_sha256(TASK, [a, b]), contract.package_sha256(TASK, [b, a]))
         self.assertNotEqual(contract.package_sha256(TASK, [a, b]), contract.package_sha256("GDAF-20261221-0002", [a, b]))
 
-    def test_sha256_file_matches_bytes(self, ):
+    def test_sha256_file_matches_bytes(self):
         import tempfile
         with tempfile.NamedTemporaryFile(delete=False) as fh:
             fh.write(b"x" * 200000)
         self.addCleanup(Path(fh.name).unlink)
         self.assertEqual(contract.sha256_file(fh.name), sha(b"x" * 200000))
-        self.assertEqual(json.loads(json.dumps(contract.sha256_bytes(b""))), sha(b""))
+        self.assertEqual(contract.sha256_bytes(b""), sha(b""))
 
 
 if __name__ == "__main__":

@@ -36,6 +36,16 @@ class Parity(unittest.TestCase):
             self.assertTrue(p3.FORBIDDEN_APPROVER_RE.search(w), f"P3 misses {w}")
             self.assertFalse(approver_ok(w, DEFAULT_CONFIG), f"P4 misses {w}")
 
+    @unittest.skipUnless(CORE.is_file(), "GDAF.Core.ps1 not in this checkout")
+    def test_the_three_lists_are_identical(self):
+        text = CORE.read_text(encoding="utf-8-sig")
+        p2 = set(re.search(r"-match '\(\?i\)\\b\(([^)]*)\)\\b'", text).group(1).split("|"))
+        grab = re.compile(r"\\b\(([^)]*)\)\\b")
+        p3_set = set(grab.search(p3.FORBIDDEN_APPROVER_RE.pattern).group(1).split("|"))
+        p4_set = set(grab.search(DEFAULT_CONFIG["forbidden_approver_pattern"]).group(1).split("|"))
+        self.assertEqual(p2, p3_set)
+        self.assertEqual(p3_set, p4_set)
+
 
 if __name__ == "__main__":
     unittest.main()

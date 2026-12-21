@@ -250,7 +250,7 @@ function Find-GdafSecretPattern {
 function Assert-GdafHumanName {
     param([string]$Name, [string]$Label)
     if ([string]::IsNullOrWhiteSpace($Name)) { throw "$Label is required." }
-    if ($Name -match '(?i)\b(ai|claude|chatgpt|gpt|gemini|copilot|ollama|qwen|orchestrator|agent|bot|gdaf-tool|system)\b') {
+    if ($Name -match '(?i)\b(ai|claude|chatgpt|gpt|llm|gemini|copilot|ollama|qwen|orchestrator|agent|bot|assistant|gdaf-tool|system)\b') {
         throw "$Label must be a human name. AI/agent identities cannot approve (GDAF-GOV-002 no self-approval)."
     }
 }
