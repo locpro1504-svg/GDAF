@@ -7,28 +7,31 @@ Adapter Human-in-the-loop giữa GDAF và Claude Free. **Không** tự động h
 | Prompt exporter + context packager | `gdaf_bridge/exporter.py`, `Prompt_Template.md` |
 | Inbox importer (parse, validate, quarantine, G3) | `gdaf_bridge/importer.py` |
 | Kiểm tra path/secret | `gdaf_bridge/safety.py`, giới hạn trong `config.py` |
-| Audit log (chuỗi hash) | `gdaf_bridge/audit.py` → `07_Logs/audit.jsonl` |
+| Audit log (chuỗi hash) | `gdaf_bridge/audit.py` → `07_Logs/audit.jsonl` (độc lập) hoặc `03_Task_Manager/<ID>/bridge_audit.jsonl` (có P2) |
+| Nối với P2 (chỉ đọc) | `gdaf_bridge/p2link.py`, `Result_Format.md` |
 | Result schema | `Result_Import_Spec.md` |
 | Hướng dẫn handoff | `Manual_Handoff.md` |
-| Kiểm thử | `tests/test_bridge.py`, `scripts/Test-P3-ClaudeBridge.ps1` |
+| Kiểm thử | `tests/test_bridge.py`, `tests/test_p2link.py`, `scripts/Test-P3-ClaudeBridge.ps1`, `scripts/Test-P3-P2Link.ps1` (đầu-cuối với P2 và P4 thật) |
 
-## Quan hệ với P2 (đã có trên `main` từ commit 35828ed)
-P3 tối thiểu được viết khi P2 chưa tồn tại, nên **chưa tuân theo hợp đồng dữ liệu của P2** (`02_AI_Framework/Templates/Task_Record_Schema.md`, `Prompt_Template.md`). Hai hệ thống hiện chạy song song và không dùng chung dữ liệu:
+## Quan hệ với P2 (đã nối — Task GDAF-20261220-0004)
+Khi Task có hồ sơ P2 (`03_Task_Manager\<ID>\task.json`), P3 chạy ở **chế độ P2** (`--task-id`). P2 là nguồn sự thật; P3 **chỉ đọc** file của P2 và không bao giờ ghi vào chúng (`gdaf_bridge/p2link.py`).
 
-| Hạng mục | P2 (nguồn sự thật) | P3 tối thiểu |
-|---|---|---|
-| Bản ghi Task | `03_Task_Manager\<ID>\task.json`: trường `id`; `acceptance_criteria` là object `{id,text,result,evidence}`; không có `allowed_paths` | `task.json` riêng: `task_id`; `acceptance_criteria` là chuỗi; có `allowed_paths` |
-| Audit | `03_Task_Manager\<ID>\audit.jsonl`: `seq, ts, task_id, event, actor, from, to, gate, detail, prev_hash, hash` | `07_Logs\audit.jsonl`: định dạng và cách tính hash khác, không tương thích |
-| Mẫu prompt | `Templates\Prompt_Template.md` (GDAF-TPL-002), placeholder `{{...}}`, manifest và context hash | `Prompt_Template.md` riêng trong thư mục này |
-| Định dạng kết quả | `## FILE: <đường dẫn>` + khối mã, kết thúc bằng `## NOTES` | `GDAF-RESULT v1` (`-----FILE: ...-----`) |
-| Trạng thái Task | Công cụ P2 quản lý state và gate | P3 không đổi state |
+| Hạng mục | Chế độ P2 (`--task-id`) |
+|---|---|
+| Bản ghi Task | Đọc `task.json` của P2. `scope_in` được dùng làm `allowed_paths` (cùng quy ước với P4): đường dẫn file, hoặc thư mục kết thúc bằng `/`, tính từ thư mục gốc dự án, dùng `/` |
+| Ngữ cảnh | Lấy danh sách file từ manifest hiện tại (`context.current_manifest`); P3 tính lại `context_hash`, kiểm tra từng file chưa đổi so với manifest, rồi quét secret như cũ |
+| Điều kiện state | Xuất prompt, nhập kết quả, duyệt/từ chối G3: Task phải ở **`HANDED_OFF`** (P2 đã bắt buộc G2 gắn với đúng context hash); P3 kiểm tra lại G2, Task chưa đóng/tạm dừng, provider `Claude_Manual`, data class `PUBLIC/PROJECT` |
+| Mẫu prompt | Điền `Templates\Prompt_Template.md` (GDAF-TPL-002) của P2; mục *Định dạng kết quả bắt buộc* được thay bằng khối `GDAF-RESULT v1` (`Result_Format.md`) vì parser P3 an toàn hơn khi file chứa dấu ```. Mẫu P2 đổi cấu trúc thì P3 từ chối chạy (fail closed) |
+| Audit | `03_Task_Manager\<ID>\bridge_audit.jsonl`: chuỗi hash **riêng** của P3, mỗi dòng ghi kèm state và `audit_head` của P2 lúc đó. P3 không ghi vào `audit.jsonl` của P2 vì chuỗi đó gắn với `audit_head` trong `task.json` |
+| State và gate | P3 **không** đổi state và không ghi gate. Sau `promote`, P3 in ra lệnh `Set-GDAFTaskGate.ps1 -Gate G3` và `Set-GDAFTaskState.ps1 -To IMPORTED` để người chạy; sau đó P4 validate |
 
-Việc làm cho P3 dùng chung `task.json`, manifest, audit và mẫu prompt của P2 là một thay đổi riêng (cần Task/revision mới và qua lại G3, G4).
+Chế độ độc lập (`--task <file>`, log ở `07_Logs\audit.jsonl`) vẫn dùng được cho Task **không** có hồ sơ P2. Nếu Task đã có hồ sơ P2 thì chế độ độc lập bị từ chối (tránh đi vòng qua kiểm tra state/G2).
 
 ## Không làm (đúng chủ đích)
 Không bot/browser automation; không gọi mạng; không ghi vào dự án chính; không commit/push/merge; không tự đặt VERIFIED; không tự phê duyệt G2/G3 (G3 chỉ chạy khi người nhập tên người duyệt + hash của đúng gói).
 
 ## Chạy kiểm thử
 ```powershell
-.\scripts\Test-P3-ClaudeBridge.ps1
+.\scripts\Test-P3-ClaudeBridge.ps1   # test đơn vị P3 (gồm test nối P2)
+.\scripts\Test-P3-P2Link.ps1         # đầu-cuối: P2 -> P3 -> P2 -> P4 trong thư mục tạm
 ```

@@ -22,7 +22,7 @@ summary: <một dòng>
 |---|---|---|
 | Task | `task_id` khớp Task đang nhập | REJECT |
 | Đường dẫn | Tương đối, dùng `/`; cấm `..`, `.`, rỗng, tuyệt đối, ký tự ổ đĩa, `\`, `~`, thư mục ẩn, tên thiết bị Windows (CON, NUL…), ký tự điều khiển | REJECT (traversal) |
-| Phạm vi | Phải nằm trong `allowed_paths` của Task | REJECT |
+| Phạm vi | Phải nằm trong `allowed_paths` của Task (chế độ P2: `scope_in` của `task.json`) | REJECT |
 | Tên/đuôi file | Chỉ `.gd .gdshader .tscn .tres .cfg .json .md .txt .csv .py`; cấm `.exe .dll .bat .cmd .ps1 .sh .js .pem .key .db`…, `.env*`, tên chứa secret/credential/token/password | REJECT |
 | Kích thước | ≤50 file; ≤256 KB/file; ≤2 MB tổng; ≤4 MB toàn bộ phản hồi | REJECT |
 | Nội dung | UTF-8 (chấp nhận BOM UTF-8; UTF-16/32 bị từ chối kèm thông báo rõ), không có byte NUL | REJECT |
@@ -43,3 +43,6 @@ Quy tắc là chính sách kiểm soát: thay đổi cấu hình trong `gdaf_bri
 | (review) | `04_Workspace/Review` |
 | (quarantine/reject) | `04_Workspace/Rejected` |
 | `.gdaf_work/logs` | `07_Logs` |
+
+## Chế độ P2
+`task_id` và `allowed_paths` lấy từ `03_Task_Manager\<ID>\task.json` (`id`, `scope_in`). Prompt dùng mẫu P2 (GDAF-TPL-002) nhưng mục định dạng kết quả là khối `GDAF-RESULT v1` trong `Result_Format.md`; định dạng `## FILE:` của mẫu P2 không được parser chấp nhận. Audit của import nằm ở `03_Task_Manager\<ID>\bridge_audit.jsonl`.

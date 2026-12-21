@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import config, safety
+from . import config, p2link, safety
 from .audit import AuditLog
 
 
@@ -159,9 +159,17 @@ def _move(src: Path, dst_parent: Path) -> Path:
 
 def intake(root: Path, task: dict, raw: bytes, source: str = "paste") -> IntakeResult:
     root = Path(root).resolve()
-    audit = AuditLog(root)
     tid = task["task_id"]
     _check_ids(tid)
+    if p2link.has_p2_task(root, tid):
+        if "p2" not in task:
+            raise ValueError(f"{tid} has a P2 record in {p2link.TASK_DIR}: use --task-id (P2 mode); "
+                             "a standalone task file would bypass the P2 state checks")
+        try:
+            p2link.check_state(root, tid)
+        except p2link.P2LinkError as e:
+            raise ValueError("; ".join(e.problems))
+    audit = AuditLog.for_task(root, tid)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     raw_sha = _sha(raw)
     import_id = f"imp-{stamp}-{raw_sha[:8]}"
@@ -231,6 +239,14 @@ def _check_ids(task_id: str, import_id: str | None = None) -> None:
         raise ValueError("import_id must look like imp-YYYYMMDDTHHMMSSZ-xxxxxxxx")
 
 
+def _require_p2_state(root: Path, task_id: str) -> None:
+    """When the Task has a P2 record, a human decision on an import is only valid while P2 says HANDED_OFF."""
+    try:
+        p2link.check_state(root, task_id)
+    except p2link.P2LinkError as e:
+        raise ValueError("; ".join(e.problems))
+
+
 def _load_incoming(root: Path, task_id: str, import_id: str):
     _check_ids(task_id, import_id)
     base = (Path(root).resolve() / config.DIR_INCOMING).resolve()
@@ -252,6 +268,7 @@ def promote(root: Path, task_id: str, import_id: str, approver: str, confirm: st
     if not approver.strip():
         raise ValueError("approver name is required")
     d, m = _load_incoming(root, task_id, import_id)
+    _require_p2_state(root, task_id)
     if len(confirm) < 12 or not m["package_sha256"].startswith(confirm.lower()):
         raise ValueError("confirm hash does not match this package (G3 approval is artifact-specific)")
     files_dir = d / "files"
@@ -266,7 +283,7 @@ def promote(root: Path, task_id: str, import_id: str, approver: str, confirm: st
                 "task_id": task_id, "import_id": import_id, "package_sha256": m["package_sha256"]}
     _write_json(d / "approval_G3.json", approval)
     dst = _move(d, root / config.DIR_REVIEW / task_id)
-    AuditLog(root).append("IMPORT_APPROVED_G3", task_id, approver.strip(),
+    AuditLog.for_task(root, task_id).append("IMPORT_APPROVED_G3", task_id, approver.strip(),
                           {"import_id": import_id, "package_sha256": m["package_sha256"]})
     return dst
 
@@ -276,8 +293,9 @@ def reject(root: Path, task_id: str, import_id: str, approver: str, reason: str)
     if not approver.strip() or not reason.strip():
         raise ValueError("approver and reason are required")
     d, _ = _load_incoming(root, task_id, import_id)
+    _require_p2_state(root, task_id)
     _write_json(d / "human_rejection.json", {"approver": approver.strip(), "reason": reason.strip(),
                 "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
     dst = _move(d, root / config.DIR_REJECTED / task_id)
-    AuditLog(root).append("IMPORT_REJECTED_BY_HUMAN", task_id, approver.strip(), {"import_id": import_id})
+    AuditLog.for_task(root, task_id).append("IMPORT_REJECTED_BY_HUMAN", task_id, approver.strip(), {"import_id": import_id})
     return dst
