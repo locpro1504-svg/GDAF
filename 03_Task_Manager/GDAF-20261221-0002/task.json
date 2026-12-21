@@ -48,8 +48,8 @@
                                     "evidence":  ""
                                 }
                             ],
-    "state":  "PROPOSED",
-    "state_entered_seq":  1,
+    "state":  "APPROVED",
+    "state_entered_seq":  3,
     "blocked_from":  null,
     "pause":  {
                   "active":  false,
@@ -60,7 +60,18 @@
                   "governance_hash":  null
               },
     "approvals":  [
-
+                      {
+                          "gate":  "G1",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 09:02:11 +07:00",
+                          "scope_ref":  "Task scope as written in TASK.md (P6 Pilot Inventory)",
+                          "notes":  "",
+                          "context_hash":  null,
+                          "seq":  2,
+                          "consumed_by_seq":  3,
+                          "outcome":  "USED"
+                      }
                   ],
     "context":  {
                     "current_manifest":  null,
@@ -83,9 +94,9 @@
     "closed":  false,
     "closed_at":  null,
     "created_at":  "2026-12-21 08:54:59 +07:00",
-    "updated_at":  "2026-12-21 08:54:59 +07:00",
+    "updated_at":  "2026-12-21 09:02:15 +07:00",
     "audit_head":  {
-                       "seq":  1,
-                       "hash":  "777f9dba44b6ef06caf6d224e8b9455dd7b9d9f6a38b023f6463c456325d4869"
+                       "seq":  3,
+                       "hash":  "c823d87da620754a561b37296d91739c6ffc2a2d2d6d54ff9470a8ad4bf50295"
                    }
 }

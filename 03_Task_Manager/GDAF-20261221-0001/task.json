@@ -48,8 +48,8 @@
                                     "evidence":  ""
                                 }
                             ],
-    "state":  "PROPOSED",
-    "state_entered_seq":  1,
+    "state":  "APPROVED",
+    "state_entered_seq":  3,
     "blocked_from":  null,
     "pause":  {
                   "active":  false,
@@ -60,7 +60,18 @@
                   "governance_hash":  null
               },
     "approvals":  [
-
+                      {
+                          "gate":  "G1",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 09:01:53 +07:00",
+                          "scope_ref":  "Task scope as written in TASK.md (P5 Verification)",
+                          "notes":  "",
+                          "context_hash":  null,
+                          "seq":  2,
+                          "consumed_by_seq":  3,
+                          "outcome":  "USED"
+                      }
                   ],
     "context":  {
                     "current_manifest":  null,
@@ -83,9 +94,9 @@
     "closed":  false,
     "closed_at":  null,
     "created_at":  "2026-12-21 08:54:56 +07:00",
-    "updated_at":  "2026-12-21 08:54:56 +07:00",
+    "updated_at":  "2026-12-21 09:01:59 +07:00",
     "audit_head":  {
-                       "seq":  1,
-                       "hash":  "8374fe2ef846748c865cd910ec80ecb5c3005510300f15bd81e32cf93ce82c17"
+                       "seq":  3,
+                       "hash":  "1287ccbb06e722224820a34900a06328d7fc8dfe2f58c65b6e38d73cd85f279b"
                    }
 }

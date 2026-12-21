@@ -16,11 +16,11 @@
 | Permission level | P2 |
 | Data class | PROJECT |
 | Risk | MEDIUM |
-| State | PROPOSED |
+| State | APPROVED |
 | Paused | False |
 | Closed | False |
 | Created | 2026-12-21 08:54:56 +07:00 |
-| Updated | 2026-12-21 08:54:56 +07:00 |
+| Updated | 2026-12-21 09:01:59 +07:00 |
 
 ## Objective
 
@@ -47,6 +47,7 @@ Out of scope:
 
 | Gate | Decision | Approver | Date | Scope/artifact reference | Outcome |
 |---|---|---|---|---|---|
+| G1 Task approval | APPROVED | locpro1504-svg | 2026-12-21 09:01:53 +07:00 | Task scope as written in TASK.md (P5 Verification) | USED |
 
 ## Context
 
@@ -57,3 +58,5 @@ Out of scope:
 | Seq | Time | Event | Actor | From | To | Gate |
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-21 08:54:56 +07:00 | TASK_CREATED | DINH LOC |  | PROPOSED | G0 |
+| 2 | 2026-12-21 09:01:53 +07:00 | GATE_DECISION | locpro1504-svg | PROPOSED |  | G1 |
+| 3 | 2026-12-21 09:01:59 +07:00 | STATE_CHANGED | DINH LOC | PROPOSED | APPROVED | G1 |
