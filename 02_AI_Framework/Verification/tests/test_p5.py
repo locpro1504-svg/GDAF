@@ -151,6 +151,22 @@ class TestLayers(Base):
         self.assertNotIn("sk-aaaa", (self.root / rep["layers"][0]["log_ref"]).read_text())
 
 
+class TestEnvironment(Base):
+    def test_broken_tool_is_skipped_not_failed(self):
+        self.make()
+        broken = [sys.executable, "-c", "raise SystemExit(1)"]
+        rep = self.run_p5(self.tools(gdlint=broken, godot=broken))
+        self.assertEqual(rep["overall"], "BLOCKED", rep)
+        self.assertEqual([x["status"] for x in rep["layers"][1:]], ["SKIPPED", "SKIPPED"])
+
+    def test_user_site_survives_redirected_home(self):
+        import site
+        home = self.tmp / "h"
+        home.mkdir()
+        code, out = runner.run([sys.executable, "-c", "import site; print(site.getuserbase())"], home, home, 30)
+        self.assertEqual((code, out.strip()), (0, site.getuserbase()))
+
+
 class TestGuards(Base):
     def test_preconditions_blocked(self):
         for kw, code in (({"state": "IMPORTED"}, "TASK_STATE"), ({"closed": True}, "TASK_CLOSED"),

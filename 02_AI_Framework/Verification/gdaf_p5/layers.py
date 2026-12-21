@@ -106,7 +106,11 @@ def gdscript_lint(job: Job) -> Layer:
         tool = job.tools.get(name)
         if not tool:
             continue
-        versions.append(job.version(tool))
+        version = job.version(tool)
+        if version == "unknown":  # the tool itself is broken: that says nothing about the code
+            L.reason = f"{name} cannot run (check '{name} --version')"
+            return L
+        versions.append(version)
         code, _ = job.run(tool + extra + gd, L.log)
         if code != 0:
             failed.append(f"{name} exit {code}")
@@ -138,7 +142,11 @@ def godot_headless(job: Job) -> Layer:
     if not job.confirm():
         L.reason = NOT_CONFIRMED
         return L
-    L.tool_version = "Godot " + job.version(godot)
+    version = job.version(godot)
+    if version == "unknown":
+        L.reason = "Godot cannot run (check '--version'; the console build needs the main .exe beside it)"
+        return L
+    L.tool_version = "Godot " + version
     failed = []
 
     def step(label, args):

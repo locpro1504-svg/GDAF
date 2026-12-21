@@ -18,7 +18,7 @@
 |---|---|---|---|
 | 1 | Lệnh verify đúng hợp đồng | PENDING | unit test, chạy CLI thật |
 | 2 | Báo cáo đúng report_schema | PENDING | `validate_contract.py check-report` OK |
-| 3 | Test PASS trên Windows PS 5.1 | PENDING | Mới chạy PowerShell 7.4.6 trên Linux; **chưa** chạy PS 5.1 |
+| 3 | Test PASS trên Windows PS 5.1 | PENDING | Owner chạy `Test-P5-Verification.ps1` trên Windows PS 5.1 (trước bản sửa 0.1.1): 28/28 PASS; sau bản sửa cần chạy lại |
 
 ## Gate
 | Gate | Decision | Approver | Date |

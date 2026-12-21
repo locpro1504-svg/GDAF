@@ -1,6 +1,6 @@
 # GDAF P5 - Verification
 
-Phiên bản 0.1.0 · Python 3.11+ (stdlib) · Task GDAF-20261221-0001 · Hợp đồng GDAF-CONTRACT-P5-P6-001
+Phiên bản 0.1.1 · Python 3.11+ (stdlib) · Task GDAF-20261221-0001 · Hợp đồng GDAF-CONTRACT-P5-P6-001
 
 ## Khi nào chạy
 Sau khi P4 `validate` PASS và Task đã ở state **VALIDATED**, trước khi chuyển sang REVIEW_REQUIRED.
@@ -39,3 +39,6 @@ Unit test và Godot **thực thi mã do AI sinh**. P5 yêu cầu gõ lại Task 
 
 ## Kiểm thử
 `.\scripts\Test-P5-Verification.ps1 -GdafRoot C:\GDAF`
+
+Chạy với công cụ thật (gdlint, gdformat, Godot) trên mã mẫu cố định:
+`python .\02_AI_Framework\Verification\tests\smoke_real.py --root C:\GDAF`

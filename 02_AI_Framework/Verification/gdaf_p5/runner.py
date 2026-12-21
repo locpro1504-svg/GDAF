@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 import shutil
 import signal
+import site
 import subprocess
 import sys
 from pathlib import Path
@@ -55,6 +56,8 @@ def find_tools(root: Path, environ=None) -> dict:
 def clean_env(home: Path) -> dict:
     """Minimal environment: no API keys or tokens are inherited; HOME/TEMP point into the sandbox."""
     env = {k: os.environ[k] for k in _KEEP_ENV if k in os.environ}
+    # Tools installed with "pip install --user" live under APPDATA/HOME, which is redirected below.
+    env["PYTHONUSERBASE"] = os.environ.get("PYTHONUSERBASE") or site.getuserbase()
     for k in ("HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME", "XDG_CONFIG_HOME",
               "XDG_CACHE_HOME", "TEMP", "TMP", "TMPDIR"):
         d = home / k.lower()

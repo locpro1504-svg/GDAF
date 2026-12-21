@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 _P4 = Path(__file__).resolve().parents[2] / "Review_Sandbox"
 if str(_P4) not in sys.path:
     sys.path.insert(0, str(_P4))
