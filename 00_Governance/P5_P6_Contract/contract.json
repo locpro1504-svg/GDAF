@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "contract_id": "GDAF-CONTRACT-P5-P6-001",
+  "base": { "branch": "main", "commit": "a0a1fc9" },
+  "tasks": {
+    "P5": {
+      "task_id": "GDAF-20261220-0005",
+      "branch": "p5-verification",
+      "may_write": [
+        "02_AI_Framework/Verification/",
+        "scripts/Test-P5-*.ps1",
+        "00_Governance/P5_Verification/"
+      ]
+    },
+    "P6": {
+      "task_id": "GDAF-20261220-0006",
+      "branch": "p6-pilot",
+      "may_write": [
+        "00_Governance/P6_Pilot/",
+        "docs/P6_Pilot/",
+        "scripts/Test-P6-*.ps1"
+      ]
+    }
+  },
+  "forbidden_for_all": [
+    "README.md",
+    ".gitignore",
+    ".gitattributes",
+    "scripts/lib/GDAF.Core.ps1",
+    "00_Governance/P1.*",
+    "00_Governance/P5_P6_Contract/",
+    "02_AI_Framework/Review_Sandbox/",
+    "02_AI_Framework/AI_Connectors/"
+  ],
+  "p5_interface": {
+    "command": "python -m gdaf_p5 --root <root> verify --task <task_id> --import-id <import_id>",
+    "requires_state": ["VALIDATED"],
+    "exit_codes": { "0": "PASS", "1": "FAILED", "2": "BLOCKED" },
+    "outputs": [
+      "06_Test_Evidence/<task_id>/p5_report.json",
+      "06_Test_Evidence/<task_id>/p5_report.md",
+      "07_Logs/p5_audit.jsonl"
+    ],
+    "layer_status": ["PASS", "FAIL", "SKIPPED"],
+    "skipped_requires_reason": true,
+    "overall_pass_requires_no_skipped": true,
+    "changes_task_state": false
+  },
+  "report_schema": {
+    "required": ["schema_version", "task_id", "import_id", "overall", "layers", "created_utc"],
+    "overall_values": ["PASS", "FAILED", "BLOCKED"],
+    "layer_required": ["name", "status", "reason_if_skipped", "tool_version", "log_ref"]
+  },
+  "rules": {
+    "stdlib_only": true,
+    "windows_powershell": "5.1",
+    "ai_may_approve": false,
+    "ai_may_push_or_merge": false
+  },
+  "merge_order": ["P5", "P6"]
+}
