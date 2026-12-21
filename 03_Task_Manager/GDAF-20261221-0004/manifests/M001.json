@@ -1,0 +1,56 @@
+{
+    "schema_version":  "1.0",
+    "manifest_id":  "GDAF-20261221-0004-M001",
+    "task_id":  "GDAF-20261221-0004",
+    "change_id":  "GDAF-CHG-20261221-0004",
+    "created_at":  "2026-12-21 10:11:27 +07:00",
+    "created_by":  "DINH LOC",
+    "provider":  "Claude_Manual",
+    "data_class":  "PROJECT",
+    "project_root":  "C:\\GDAF_P6_Game",
+    "expected_target":  "",
+    "declared_scope":  [
+                           "scripts/inventory.gd"
+                       ],
+    "files":  [
+                  {
+                      "path":  "docs/inventory_design.md",
+                      "size":  850,
+                      "type":  ".md",
+                      "sha256":  "a4b3103e5d1c4f32e0157dce638841506570b8c40aa5f720033b7d7279010cad",
+                      "change":  "context"
+                  },
+                  {
+                      "path":  "tests/test_inventory.gd",
+                      "size":  1487,
+                      "type":  ".gd",
+                      "sha256":  "f35aadbc5304926a9625ee95e9ff1bb403f3c6db02b4bc4d94347946183e49ee",
+                      "change":  "context"
+                  },
+                  {
+                      "path":  "tests/test_inventory_contract.py",
+                      "size":  965,
+                      "type":  ".py",
+                      "sha256":  "bc72f369b33902e6d05cd17056b4bc46dee03314d37fd69052db49dc981dfdc8",
+                      "change":  "context"
+                  }
+              ],
+    "excluded":  [
+
+                 ],
+    "totals":  {
+                   "included":  3,
+                   "excluded":  0,
+                   "bytes":  3302
+               },
+    "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+    "validation_status":  "CLEAN",
+    "known_limitations":  [
+                              "SHA-256 is of file bytes at build time; rebuild the manifest if files change.",
+                              "Excluded files are listed with reasons; none of their content is stored here."
+                          ],
+    "refs":  {
+                 "prompt_template":  "02_AI_Framework/Templates/Prompt_Template.md",
+                 "audit_seq_before":  3
+             }
+}
