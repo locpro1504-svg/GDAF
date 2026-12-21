@@ -1,0 +1,96 @@
+{
+    "schema_version":  "1.0",
+    "id":  "GDAF-20261221-0003",
+    "change_id":  "GDAF-CHG-20261221-0003",
+    "change_class":  "CODE",
+    "title":  "P6 Inventory code",
+    "objective":  "Viet scripts/inventory.gd theo docs/inventory_design.md va qua cac test co san",
+    "project_id":  "GDAF",
+    "task_type":  "CODE",
+    "requester":  "DINH LOC",
+    "owner":  "Human Project Owner",
+    "scope_in":  [
+                     "scripts/inventory.gd"
+                 ],
+    "scope_out":  [
+                      "tests/"
+                  ],
+    "dependencies":  [
+
+                     ],
+    "context_refs":  [
+                         "docs/inventory_design.md",
+                         "tests/test_inventory.gd",
+                         "tests/test_inventory_contract.py"
+                     ],
+    "agent":  "Gameplay Programmer",
+    "provider":  "Claude_Manual",
+    "permission_level":  "P3",
+    "data_class":  "PROJECT",
+    "risk":  "LOW",
+    "acceptance_criteria":  [
+                                {
+                                    "id":  1,
+                                    "text":  "Godot test dat",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                },
+                                {
+                                    "id":  2,
+                                    "text":  "gdlint va gdformat sach",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                }
+                            ],
+    "state":  "CANCELLED",
+    "state_entered_seq":  2,
+    "blocked_from":  null,
+    "pause":  {
+                  "active":  false,
+                  "since":  null,
+                  "reason":  null,
+                  "resume_condition":  null,
+                  "state_at_pause":  null,
+                  "governance_hash":  null
+              },
+    "approvals":  [
+                      {
+                          "gate":  "G8",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:35:18 +07:00",
+                          "scope_ref":  "Dong task trung, khong co artifact",
+                          "notes":  "",
+                          "context_hash":  null,
+                          "seq":  3,
+                          "consumed_by_seq":  4,
+                          "outcome":  "USED"
+                      }
+                  ],
+    "context":  {
+                    "current_manifest":  null,
+                    "context_hash":  null,
+                    "built_at_seq":  0,
+                    "project_root":  null
+                },
+    "artifacts":  [
+
+                  ],
+    "validation_results":  [
+
+                           ],
+    "test_evidence":  [
+
+                      ],
+    "decisions":  [
+
+                  ],
+    "closed":  true,
+    "closed_at":  "2026-12-21 10:35:18 +07:00",
+    "created_at":  "2026-12-21 10:08:24 +07:00",
+    "updated_at":  "2026-12-21 10:35:18 +07:00",
+    "audit_head":  {
+                       "seq":  4,
+                       "hash":  "be426d5e461ff0a4945f2224fbc2d2dce5d35150fd55f32920db5a745cf6d348"
+                   }
+}
