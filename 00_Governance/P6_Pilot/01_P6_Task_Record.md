@@ -29,3 +29,10 @@ G1 đã ghi trong task.json của P2. G2-G8: PENDING.
 2. P5 chạy ở VALIDATED, trước G5, trong khi WF-004 yêu cầu G5 trước khi chạy test.
 3. Lớp `python_unittest` dùng kiểm tra tĩnh trên tệp GDScript; hành vi được test bằng Godot.
 4. Test và thiết kế do AI soạn; Owner cần đọc trước khi tin kết quả.
+
+## Ket qua pilot (2026-12-21)
+- Task con GDAF-20261221-0004: INTEGRATED va da dong (G1-G8).
+- P4 PASS; P5 PASS ca 3 lop. Bang chung: 06_Test_Evidence/GDAF-20261221-0004/
+- Commit trong GDAF_P6_Game: 724235e6e109
+- Gioi han: code va test do cung mot AI soan; P5 chay truoc G5 (lech WF-004).
+- Task GDAF-20261221-0002 van o state APPROVED; tieu chi cho Owner danh gia.

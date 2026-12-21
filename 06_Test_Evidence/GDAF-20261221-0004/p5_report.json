@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "task_id": "GDAF-20261221-0004",
+  "import_id": "imp-20261221T032114Z-98b7737e",
+  "overall": "PASS",
+  "layers": [
+    {
+      "name": "python_unittest",
+      "status": "PASS",
+      "reason_if_skipped": "",
+      "reason": "",
+      "tool_version": "Python 3.15.2",
+      "log_ref": "06_Test_Evidence/GDAF-20261221-0004/python_unittest.log"
+    },
+    {
+      "name": "gdscript_lint",
+      "status": "PASS",
+      "reason_if_skipped": "",
+      "reason": "",
+      "tool_version": "gdlint 4.8.0; gdformat 4.8.0",
+      "log_ref": "06_Test_Evidence/GDAF-20261221-0004/gdscript_lint.log"
+    },
+    {
+      "name": "godot_headless",
+      "status": "PASS",
+      "reason_if_skipped": "",
+      "reason": "",
+      "tool_version": "Godot 4.8.stable.official.6b1d9928d",
+      "log_ref": "06_Test_Evidence/GDAF-20261221-0004/godot_headless.log"
+    }
+  ],
+  "created_utc": "2026-12-21T03:25:32Z",
+  "tool_version": "0.1.1",
+  "package_sha256": "b9ca1a6ac922ce8d141c55594e07382c50ec237313783b0c1e15bea6af47a9bc",
+  "findings": [],
+  "note": "Technical result only. It is not a human decision (G6 belongs to the Human Project Owner)."
+}

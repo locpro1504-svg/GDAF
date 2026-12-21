@@ -1,0 +1,194 @@
+{
+    "schema_version":  "1.0",
+    "id":  "GDAF-20261221-0004",
+    "change_id":  "GDAF-CHG-20261221-0004",
+    "change_class":  "CODE",
+    "title":  "P6 Inventory code",
+    "objective":  "Viet scripts/inventory.gd theo docs/inventory_design.md va qua cac test co san",
+    "project_id":  "GDAF",
+    "task_type":  "CODE",
+    "requester":  "DINH LOC",
+    "owner":  "Human Project Owner",
+    "scope_in":  [
+                     "scripts/inventory.gd"
+                 ],
+    "scope_out":  [
+                      "tests/"
+                  ],
+    "dependencies":  [
+
+                     ],
+    "context_refs":  [
+                         "docs/inventory_design.md",
+                         "tests/test_inventory.gd",
+                         "tests/test_inventory_contract.py"
+                     ],
+    "agent":  "Gameplay Programmer",
+    "provider":  "Claude_Manual",
+    "permission_level":  "P3",
+    "data_class":  "PROJECT",
+    "risk":  "LOW",
+    "acceptance_criteria":  [
+                                {
+                                    "id":  1,
+                                    "text":  "Godot test dat",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                },
+                                {
+                                    "id":  2,
+                                    "text":  "gdlint va gdformat sach",
+                                    "result":  "PENDING",
+                                    "evidence":  ""
+                                }
+                            ],
+    "state":  "INTEGRATED",
+    "state_entered_seq":  18,
+    "blocked_from":  null,
+    "pause":  {
+                  "active":  false,
+                  "since":  null,
+                  "reason":  null,
+                  "resume_condition":  null,
+                  "state_at_pause":  null,
+                  "governance_hash":  null
+              },
+    "approvals":  [
+                      {
+                          "gate":  "G1",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:11:05 +07:00",
+                          "scope_ref":  "Pham vi trong TASK.md",
+                          "notes":  "",
+                          "context_hash":  null,
+                          "seq":  2,
+                          "consumed_by_seq":  3,
+                          "outcome":  "USED"
+                      },
+                      {
+                          "gate":  "G2",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:12:02 +07:00",
+                          "scope_ref":  "Claude_Manual, PROJECT, manifest M001",
+                          "notes":  "",
+                          "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+                          "seq":  6,
+                          "consumed_by_seq":  7,
+                          "outcome":  "USED"
+                      },
+                      {
+                          "gate":  "G3",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:23:32 +07:00",
+                          "scope_ref":  "P3 import imp-20261221T032114Z-98b7737e, package b9ca1a6ac922",
+                          "notes":  "",
+                          "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+                          "seq":  8,
+                          "consumed_by_seq":  9,
+                          "outcome":  "USED"
+                      },
+                      {
+                          "gate":  "G4",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:30:35 +07:00",
+                          "scope_ref":  "p4_diff va p5_report, package b9ca1a6ac922",
+                          "notes":  "Code va test do cung mot AI soan",
+                          "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+                          "seq":  12,
+                          "consumed_by_seq":  14,
+                          "outcome":  "USED"
+                      },
+                      {
+                          "gate":  "G5",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:30:59 +07:00",
+                          "scope_ref":  "Ket qua test P5",
+                          "notes":  "P5 da chay truoc G5 theo hop dong P5/P6, lech WF-004",
+                          "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+                          "seq":  13,
+                          "consumed_by_seq":  14,
+                          "outcome":  "USED"
+                      },
+                      {
+                          "gate":  "G6",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:31:05 +07:00",
+                          "scope_ref":  "p5_report.json overall PASS",
+                          "notes":  "",
+                          "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+                          "seq":  15,
+                          "consumed_by_seq":  16,
+                          "outcome":  "USED"
+                      },
+                      {
+                          "gate":  "G7",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:32:37 +07:00",
+                          "scope_ref":  "scripts/inventory.gd vao GDAF_P6_Game, package b9ca1a6ac922",
+                          "notes":  "Rollback: git revert commit trong GDAF_P6_Game",
+                          "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+                          "seq":  17,
+                          "consumed_by_seq":  18,
+                          "outcome":  "USED"
+                      },
+                      {
+                          "gate":  "G8",
+                          "decision":  "APPROVED",
+                          "approver":  "locpro1504-svg",
+                          "date":  "2026-12-21 10:32:42 +07:00",
+                          "scope_ref":  "Da tich hop commit 724235e6e109",
+                          "notes":  "",
+                          "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+                          "seq":  19,
+                          "consumed_by_seq":  20,
+                          "outcome":  "USED"
+                      }
+                  ],
+    "context":  {
+                    "current_manifest":  "M001.json",
+                    "context_hash":  "db8c6af66e9714e339b1f1955ae1cf41cb3358f8269996ea875807826d52793b",
+                    "built_at_seq":  4,
+                    "project_root":  "C:\\GDAF_P6_Game"
+                },
+    "artifacts":  [
+
+                  ],
+    "validation_results":  [
+                               {
+                                   "ref":  "04_Workspace/Review/GDAF-20261221-0004/imp-20261221T032114Z-98b7737e/p4_report.json",
+                                   "result":  "PASS",
+                                   "date":  "2026-12-21 10:24:54 +07:00",
+                                   "actor":  "DINH LOC"
+                               }
+                           ],
+    "test_evidence":  [
+                          {
+                              "ref":  "GDAF-20261221-0004\\p5_report.json",
+                              "sha256":  "7712c03284ee60cbf69d4174c782e85766bac07e93fd4be64c37fc59d4b00279",
+                              "result":  "PASS",
+                              "date":  "2026-12-21 10:31:05 +07:00"
+                          }
+                      ],
+    "decisions":  [
+                      {
+                          "type":  "INTEGRATION",
+                          "ref":  "724235e6e109",
+                          "date":  "2026-12-21 10:32:37 +07:00"
+                      }
+                  ],
+    "closed":  true,
+    "closed_at":  "2026-12-21 10:32:42 +07:00",
+    "created_at":  "2026-12-21 10:08:35 +07:00",
+    "updated_at":  "2026-12-21 10:32:42 +07:00",
+    "audit_head":  {
+                       "seq":  20,
+                       "hash":  "b3c2864c1c93cdb78aa139e43f0debe70b5f2806c05754f1d93d0a5e20125c14"
+                   }
+}
