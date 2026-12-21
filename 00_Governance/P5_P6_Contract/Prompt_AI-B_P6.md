@@ -1,6 +1,6 @@
 # Prompt giao việc cho AI-B: P6 Pilot
 
-Bạn là AI-B. Làm **Task GDAF-20261220-0006** (P6 - Pilot) cho framework GDAF.
+Bạn là AI-B. Làm **Task GDAF-20261221-0002** (P6 - Pilot) cho framework GDAF.
 
 ## Đọc trước (bắt buộc)
 - `00_Governance/P5_P6_Contract/contract.json` là hợp đồng. Chỉ được ghi vào `tasks.P6.may_write`, tuyệt đối không đụng `forbidden_for_all`.
@@ -16,6 +16,6 @@ Pilot: **Inventory System** cho game (GDScript; tách logic thuần để test �
 
 ## Ràng buộc
 - Không tự approve, commit lên main, push hay merge. Giao trên nhánh `p6-pilot` hoặc file patch.
-- Không sửa P2, P3, P4, P5, tài liệu P1, README.
+- Không sửa P2, P3, P4, P5, tài liệu P1, README. Không tạo hay đổi state Task trong `03_Task_Manager/` (việc của Owner).
 - Trước khi báo xong, chạy `validate_contract.py check-diff --task P6` và dán kết quả.
 - Nói rõ phần nào đã chạy thật, phần nào chưa. Kết quả kỹ thuật không phải approval.

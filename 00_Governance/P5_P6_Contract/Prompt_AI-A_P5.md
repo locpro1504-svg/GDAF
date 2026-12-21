@@ -1,6 +1,6 @@
 # Prompt giao việc cho AI-A: P5 Verification
 
-Bạn là AI-A. Làm **Task GDAF-20261220-0005** (P5 - Verification) cho framework GDAF.
+Bạn là AI-A. Làm **Task GDAF-20261221-0001** (P5 - Verification) cho framework GDAF.
 
 ## Đọc trước (bắt buộc)
 - `00_Governance/P5_P6_Contract/contract.json` là hợp đồng. Chỉ được ghi vào các đường dẫn `tasks.P5.may_write`, tuyệt đối không đụng `forbidden_for_all`.
@@ -18,6 +18,6 @@ Kèm unit test, `scripts/Test-P5-Verification.ps1` (chạy được trên Window
 
 ## Ràng buộc
 - Không tự approve, commit lên main, push hay merge. Giao kết quả trên nhánh `p5-verification` (commit rõ ràng) hoặc file patch.
-- Không sửa P2, P3, P4, tài liệu P1, README.
+- Không sửa P2, P3, P4, tài liệu P1, README. Không tạo hay đổi state Task trong `03_Task_Manager/` (việc của Owner).
 - Trước khi báo xong, chạy: `python 00_Governance/P5_P6_Contract/validate_contract.py check-diff --task P5` và `check-report` trên báo cáo mẫu do module của bạn sinh ra. Dán kết quả vào phản hồi.
 - Nói rõ phần nào đã chạy thật, phần nào chưa (ví dụ chưa có Godot). Kết quả kỹ thuật không phải approval.

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "contract_id": "GDAF-CONTRACT-P5-P6-001",
-  "base": { "branch": "main", "commit": "a0a1fc9" },
+  "base": { "branch": "main", "commit": "b710bfd" },
   "tasks": {
     "P5": {
-      "task_id": "GDAF-20261220-0005",
+      "task_id": "GDAF-20261221-0001",
       "branch": "p5-verification",
       "may_write": [
         "02_AI_Framework/Verification/",
@@ -13,7 +13,7 @@
       ]
     },
     "P6": {
-      "task_id": "GDAF-20261220-0006",
+      "task_id": "GDAF-20261221-0002",
       "branch": "p6-pilot",
       "may_write": [
         "00_Governance/P6_Pilot/",
@@ -27,6 +27,7 @@
     ".gitignore",
     ".gitattributes",
     "scripts/lib/GDAF.Core.ps1",
+    "03_Task_Manager/",
     "00_Governance/P1.*",
     "00_Governance/P5_P6_Contract/",
     "02_AI_Framework/Review_Sandbox/",
