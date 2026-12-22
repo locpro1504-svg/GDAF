@@ -53,7 +53,7 @@ Owner đã nêu trong hội thoại: chấp nhận hai thay đổi (`fullmatch`;
 1. Chưa có Task/Change ID thật. Gate thật được ghi trong `03_Task_Manager/<TaskId>/task.json` bằng `Set-GDAFTaskGate.ps1` (cần terminal tương tác của người).
 2. Thay đổi mã đã duyệt (P2-P5) cần được xem là một Change theo `GDAF-CC-001`.
 3. `ci.yml` chưa chạy trên GitHub; Python 3.11 chưa kiểm. Push file workflow cần token có quyền `workflow`.
-4. `Test-P5-Verification` in `gdformat exit 1` ở bước 5 (kỳ vọng `FAILED`); chưa so sánh với `main` để xác nhận không do thay đổi này.
+4. `Test-P5-Verification` in `gdformat exit 1` ở bước 5 (kỳ vọng `FAILED`). Owner đã chạy lại trên `main` (2026-12-21) và `main` cũng in đúng dòng đó, nên không do thay đổi này. Nguyên nhân: file mẫu của test (`func add_item(): pass` trên một dòng) không đúng định dạng gdformat; AI đã tái hiện bằng gdtoolkit. Không sửa trong phiếu này.
 5. Test symlink bị bỏ qua trên Windows (cần Developer Mode); chỉ được kiểm trên Linux/CI.
 6. Hai Task GDAF-20261221-0001 (P5) và -0002 (P6) vẫn APPROVED, ngoài phạm vi phiếu này.
 
@@ -63,3 +63,4 @@ Technical PASS không phải approval. Owner quyết định trong task record c
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-21 | Tạo phiếu; G1 APPROVED theo lời Owner (locpro1504-svg) trong hội thoại; G2-G8 PENDING |
+| 0.1.1 | 2026-12-21 | Mục 4: đã so sánh với `main`, lỗi `gdformat` có từ trước |
