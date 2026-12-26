@@ -57,14 +57,23 @@ cd C:\GDAF_P6
 .\scripts\Set-GDAFTaskState.ps1 -GdafRoot C:\GDAF_P6 -TaskId $T -To VALIDATED -ValidationRef "04_Workspace/Review/$T/$I/p4_report.json"
 ```
 
-## 4. P5: chạy test
-Đọc `p4_diff\` trước. P5 thực thi mã do AI sinh và hỏi bạn gõ lại Task ID.
+## 4. Review, G4 và G5 (trước khi chạy test)
+Đọc toàn bộ `p4_diff\` và kế hoạch test. Chỉ duyệt khi bạn đồng ý cho chạy mã.
+```powershell
+cd C:\GDAF_P6
+.\scripts\Set-GDAFTaskState.ps1 -GdafRoot C:\GDAF_P6 -TaskId $T -To REVIEW_REQUIRED
+.\scripts\Set-GDAFTaskGate.ps1  -GdafRoot C:\GDAF_P6 -TaskId $T -Gate G4 -Decision APPROVED -Approver $me -ScopeRef "P4 diff $I"
+.\scripts\Set-GDAFTaskGate.ps1  -GdafRoot C:\GDAF_P6 -TaskId $T -Gate G5 -Decision APPROVED -Approver $me -ScopeRef "P5 test $I"
+.\scripts\Set-GDAFTaskState.ps1 -GdafRoot C:\GDAF_P6 -TaskId $T -To APPROVED_FOR_TEST
+```
+
+## 5. P5: chạy test
+P5 thực thi mã do AI sinh và hỏi bạn gõ lại Task ID.
 ```powershell
 cd C:\GDAF_P6\02_AI_Framework\Verification
 python -m gdaf_p5 --root C:\GDAF_P6 verify --task $T --import-id $I
 ```
 Kết quả nằm ở `C:\GDAF_P6\06_Test_Evidence\$T\`. Cả ba lớp PASS thì tổng là PASS.
 
-## 5. Sau P5 (quyết định của bạn)
-`REVIEW_REQUIRED` -> G4 + G5 -> `APPROVED_FOR_TEST` -> G6 -> `VERIFIED`
-(`-EvidenceRef "$T\p5_report.json"`). Chỉ chép `inventory.gd` vào project game sau khi bạn đã duyệt.
+## 6. Sau P5 (quyết định của bạn)
+G6 -> `VERIFIED` (`-EvidenceRef "$T\p5_report.json"`). Chỉ chép `inventory.gd` vào project game sau khi bạn đã duyệt.

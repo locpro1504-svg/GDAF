@@ -188,7 +188,14 @@ try {
     Add-Result ((Test-GdafAudit $Scr $id).Ok) "P2 audit chain valid at the end"
 
     Write-Host ""
-    Write-Host "--- 5. P5 verify (stdin redirected: no code may be executed)" -ForegroundColor Cyan
+    Write-Host "--- 5. P5 refuses before G4/G5; P2 records them; P5 verify (stdin redirected: no code may be executed)" -ForegroundColor Cyan
+    $r = Invoke-Py $p5dir @("-m", "gdaf_p5", "--root", $Scr, "verify", "--task", $id, "--import-id", $imp)
+    Add-Result (($r.Code -eq 2) -and ($r.Out -match "TASK_STATE")) "NEG: P5 refused while the Task is VALIDATED"
+    [void](Invoke-GdafTransition -GdafRoot $Scr -TaskId $id -To "REVIEW_REQUIRED" -Actor "tester")
+    [void](Add-GdafGateDecision -GdafRoot $Scr -TaskId $id -Gate "G4" -Decision "APPROVED" -Approver "Test Owner" -ScopeRef ("P4 diff " + $imp) -Notes "" -HumanConfirmed)
+    [void](Add-GdafGateDecision -GdafRoot $Scr -TaskId $id -Gate "G5" -Decision "APPROVED" -Approver "Test Owner" -ScopeRef ("P5 test " + $imp) -Notes "" -HumanConfirmed)
+    [void](Invoke-GdafTransition -GdafRoot $Scr -TaskId $id -To "APPROVED_FOR_TEST" -Actor "tester")
+    Add-Result ((Read-GdafTask $Scr $id).state -eq "APPROVED_FOR_TEST") "P2 accepted REVIEW_REQUIRED -> APPROVED_FOR_TEST with G4 and G5"
     $before = @{}
     foreach ($f in $p2files) { $before[$f] = Get-Sha $f }
     $old = $env:PYTHONPATH

@@ -19,6 +19,10 @@ GOOD = {"tests/test_ok.py": OK_TEST, "inv.gd": "extends RefCounted\n", "tests/te
 NO_TOOLS = {"gdlint": None, "gdformat": None, "godot": None, "ruff": None}
 
 
+def approval(gate, decision="APPROVED", outcome="USED"):
+    return {"gate": gate, "decision": decision, "outcome": outcome}
+
+
 def yes(task_id, sha):
     return True
 
@@ -44,10 +48,11 @@ class Base(unittest.TestCase):
         t.update(kw)
         return t
 
-    def make(self, files=GOOD, state="VALIDATED", p4="PASS", **task):
+    def make(self, files=GOOD, state="APPROVED_FOR_TEST", p4="PASS", **task):
         d = self.root / "03_Task_Manager" / TASK
         d.mkdir(parents=True, exist_ok=True)
-        t = {"id": TASK, "state": state, "closed": False, "context": {"project_root": str(self.base)}, **task}
+        t = {"id": TASK, "state": state, "closed": False, "context": {"project_root": str(self.base)},
+             "approvals": [approval("G4"), approval("G5")], **task}
         (d / "task.json").write_text(json.dumps(t))
         pkg = self.root / "04_Workspace/Review" / TASK / IMP
         entries = []
@@ -176,6 +181,22 @@ class TestGuards(Base):
             self.make(**kw)
             rep = self.run_p5()
             self.assertEqual((rep["overall"], code in self.codes(rep)), ("BLOCKED", True), (kw, rep["findings"]))
+
+    def test_needs_g4_and_g5_before_running(self):
+        g4, g5 = approval("G4"), approval("G5")
+        cases = ([], [g4], [g5], [g4, approval("G5", "REJECTED")], [g4, approval("G5", outcome="EXPIRED")],
+                 [g4, approval("G5", outcome=None)], [g4, g5, approval("G5", "REJECTED")], None)
+        for i, approvals in enumerate(cases):
+            with self.subTest(case=i):
+                self.setUp()
+                self.make(approvals=approvals)
+                rep = self.run_p5()
+                self.assertEqual(rep["overall"], "BLOCKED")
+                self.assertIn("TEST_NOT_APPROVED", self.codes(rep))
+
+    def test_old_validated_state_is_refused(self):
+        self.make(state="VALIDATED")
+        self.assertIn("TASK_STATE", self.codes(self.run_p5()))
 
     def test_tamper_after_p4(self):
         pkg = self.make()

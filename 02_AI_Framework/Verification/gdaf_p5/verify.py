@@ -65,8 +65,15 @@ def _check_task(t):
         raise Stop("BLOCKED", "TASK_CLOSED", "task is closed")
     if (t.get("pause") or {}).get("active"):
         raise Stop("BLOCKED", "TASK_PAUSED", "task is paused")
-    if t.get("state") != "VALIDATED":
-        raise Stop("BLOCKED", "TASK_STATE", f"P2 state is {t.get('state')!r}; P5 requires VALIDATED")
+    if t.get("state") != "APPROVED_FOR_TEST":
+        raise Stop("BLOCKED", "TASK_STATE", f"P2 state is {t.get('state')!r}; P5 requires APPROVED_FOR_TEST")
+    # WF-004: tests run only after G4 and G5. The latest decision of each must be the one P2 used.
+    approvals = t.get("approvals")
+    approvals = approvals if isinstance(approvals, list) else []
+    for gate in ("G4", "G5"):
+        last = next((a for a in reversed(approvals) if isinstance(a, dict) and a.get("gate") == gate), {})
+        if last.get("decision") != "APPROVED" or last.get("outcome") != "USED":
+            raise Stop("BLOCKED", "TEST_NOT_APPROVED", f"no {gate} approval used by P2 for this task")
 
 
 def _check_package(pkg, task_id, import_id, cfg):

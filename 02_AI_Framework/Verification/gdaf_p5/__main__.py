@@ -23,7 +23,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="gdaf_p5")
     ap.add_argument("--root", default=r"C:\GDAF")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("verify", help="run verification layers on a P4-validated package (state VALIDATED)")
+    s = sub.add_parser("verify", help="run verification layers on a P4-validated package (state APPROVED_FOR_TEST, after G4 and G5)")
     s.add_argument("--task", required=True)
     s.add_argument("--import-id", required=True)
     s.add_argument("--timeout", type=int, default=300, help="seconds per child process")

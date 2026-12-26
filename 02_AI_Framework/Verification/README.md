@@ -3,7 +3,7 @@
 Phiên bản 0.1.1 · Python 3.11+ (stdlib) · Task GDAF-20261221-0001 · Hợp đồng GDAF-CONTRACT-P5-P6-001
 
 ## Khi nào chạy
-Sau khi P4 `validate` PASS và Task đã ở state **VALIDATED**, trước khi chuyển sang REVIEW_REQUIRED.
+Sau khi P4 `validate` PASS, reviewer đã duyệt G4 và G5, và Task đã ở state **APPROVED_FOR_TEST** (đúng GDAF-WF-004). Kết quả P5 là evidence cho G6.
 
 ```powershell
 cd C:\GDAF\02_AI_Framework\Verification
@@ -12,7 +12,7 @@ python -m gdaf_p5 --root C:\GDAF verify --task <task_id> --import-id <import_id>
 Mã thoát: `0` PASS · `1` FAILED · `2` BLOCKED. Tùy chọn `--timeout` (giây, mặc định 300).
 
 ## P5 làm gì
-1. Kiểm tra lại: state VALIDATED, G3, `p4_report.json` PASS đúng hash, file chưa đổi.
+1. Kiểm tra lại: state APPROVED_FOR_TEST, G4 và G5 đã được P2 dùng, G3, `p4_report.json` PASS đúng hash, file chưa đổi.
 2. Chép baseline (`context.project_root`) và gói vào `05_Sandbox\<task>\p5\`, test trên bản sao, xong thì xóa.
 3. Chạy ba lớp. 4. Ghi `06_Test_Evidence\<task>\p5_report.json/.md`, log từng lớp, và `07_Logs\p5_audit.jsonl`.
 Lần chạy trước được chuyển vào `history\`. P5 không đổi state, không ghi gate, không sửa baseline.

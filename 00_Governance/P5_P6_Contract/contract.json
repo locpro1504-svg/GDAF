@@ -35,7 +35,7 @@
   ],
   "p5_interface": {
     "command": "python -m gdaf_p5 --root <root> verify --task <task_id> --import-id <import_id>",
-    "requires_state": ["VALIDATED"],
+    "requires_state": ["APPROVED_FOR_TEST"],
     "exit_codes": { "0": "PASS", "1": "FAILED", "2": "BLOCKED" },
     "outputs": [
       "06_Test_Evidence/<task_id>/p5_report.json",
